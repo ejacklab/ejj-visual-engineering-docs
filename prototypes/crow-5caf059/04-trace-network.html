@@ -1,0 +1,621 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CROW · Trace Network · visual approach 04</title><meta name="description" content="Standalone visual reading experiment based on pinned CROW draft"><meta name="source-commit" content="5caf059e80c49fee2208d278f9bcddc5bd419217"><meta name="objective-rendered" content="&lt;p&gt;CROW must control the creation, retention, and removal of resources from development, beta tests, proofs of concept, and research.
+CROW must protect active work and required results, and remove resources only under rules that EJ approves.
+CROW must keep required recovery data for approved periods and measure the storage space that removal releases.&lt;/p&gt;
+"><style>
+:root{--bg:#fbfaf6;--paper:#fff;--ink:#1c2830;--muted:#526570;--line:#d7e0e4;--accent:#225a7b;--wash:#edf3f7;--alert:#925522;--code:#eff3f4;--shadow:0 10px 30px rgba(12,35,45,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}a{color:var(--accent)}button,select,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #faaf45;outline-offset:3px}p{max-width:82ch}h1,h2,h3{line-height:1.18;letter-spacing:-.028em;margin:0 0 .5em}h1{font-size:clamp(32px,4.2vw,58px)}h2{font-size:clamp(24px,2.7vw,37px)}h3{font-size:clamp(18px,2vw,25px)}.app{max-width:1280px;margin:0 auto;padding:0 32px 50px}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}.sourcelink{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.back{font-size:14px;text-decoration:none;font-weight:700}.heading{padding:35px 0 24px}.heading .lead{font-size:18px;color:var(--muted);max-width:720px}.eyebrow{display:block;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--accent);margin-bottom:11px}.statusstrip{display:flex;gap:7px 20px;flex-wrap:wrap;border:1px solid var(--line);border-left:4px solid var(--alert);padding:11px 15px;background:var(--paper);font-size:13px;border-radius:7px;margin:0 0 24px}.statusstrip b{color:var(--ink)}.panel{background:var(--paper);border:1px solid var(--line);padding:21px;border-radius:14px;box-shadow:var(--shadow);min-width:0}.panel p{margin:8px 0}.muted{color:var(--muted)}.overline{color:var(--accent);letter-spacing:.09em;text-transform:uppercase;font-size:11px;font-weight:800}.grid{display:grid;gap:16px}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid6{grid-template-columns:repeat(3,minmax(0,1fr))}.feature-block{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}.feature-block code{color:var(--accent);background:var(--code);border-radius:5px;padding:3px 5px}.req-list{margin-top:15px;display:grid;gap:8px}.req{padding:10px 12px;display:grid;grid-template-columns:104px 1fr;gap:8px;border-top:1px solid var(--line)}.rid{color:var(--accent);font-size:12px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:800}.rtext{min-width:0}.rtext p{margin:0}.count{font-size:30px;letter-spacing:-.04em;font-weight:800;color:var(--accent)}.pill{display:inline-block;border:1px solid var(--line);border-radius:100px;font-size:12px;padding:3px 9px;background:var(--wash);font-weight:700}.muted-pill{color:var(--muted)}.content-section{margin:26px 0}.content-section>h2{margin-bottom:15px}.mini-index{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 20px}.mini-index a{border:1px solid var(--line);background:var(--paper);border-radius:100px;padding:5px 11px;text-decoration:none;font-size:13px}.tablewrap{overflow-x:auto}.tablewrap table{border-collapse:collapse;width:100%;min-width:630px}.tablewrap th,.tablewrap td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:9px 11px;font-size:13px}.tablewrap th{background:var(--wash);font-weight:800}.fullref{margin-top:65px;padding:25px 22px;border:2px dashed var(--line);border-radius:16px;background:var(--paper)}.fullref-head{display:flex;align-items:start;justify-content:space-between;gap:20px}.fullref-head p{color:var(--muted)}.fullref details{margin-top:12px}.fullref summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--accent)}.rendered-original{border-top:1px solid var(--line);padding:15px 0 0;font-size:14px;overflow-wrap:anywhere}.rendered-original pre{overflow-x:auto;background:var(--code);padding:12px;border-radius:8px}.rendered-original table{display:block;width:100%;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:12.5px}.rendered-original td,.rendered-original th{border:1px solid var(--line);padding:8px;min-width:110px}.rendered-original p{max-width:none}.rendered-original h1{font-size:29px}.rendered-original h2{font-size:24px;margin-top:25px}.rendered-original h3{font-size:19px;margin-top:20px}.footer{display:flex;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);color:var(--muted);font-size:12px;gap:12px;margin-top:35px;padding-top:18px}dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(950px,93vw);max-height:90vh;padding:0;box-shadow:0 40px 100px rgba(0,0,0,.4)}dialog::backdrop{background:#142731bb}.dialog-top{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}.dialog-top button,.open-raw{background:var(--accent);color:white;border:0;border-radius:8px;padding:9px 13px}.rawcontent{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;margin:0;font:13px/1.55 ui-monospace,Consolas,monospace}.big-quote{font-size:clamp(20px,2.5vw,32px);line-height:1.34;font-weight:650;letter-spacing:-.02em}.needs{display:grid;gap:8px;margin:15px 0}.need{border-left:3px solid var(--accent);padding:8px 12px;background:var(--wash)}.feature-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.feature-tabs button{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--paper);color:var(--ink);font-weight:700}.feature-tabs button.active{background:var(--accent);color:white}.feature-tabs button:focus-visible{outline:3px solid #ffb34f}.feature-focus{min-height:220px}.feature-focus h3{margin-bottom:2px}.note{padding:12px 15px;border-radius:9px;background:var(--wash);font-size:13px;border-left:3px solid var(--accent)}.doc-remark{font-size:12px;color:var(--muted);margin-top:15px}.buttonrow{display:flex;gap:8px;flex-wrap:wrap}.buttonrow button{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 12px;color:var(--ink)}.buttonrow button.primary{background:var(--accent);color:white}
+@media(max-width:800px){.app{padding:0 16px 25px}.topline{align-items:start}.grid2,.grid3,.grid6{grid-template-columns:1fr}.req{grid-template-columns:85px 1fr;padding:9px 5px}.fullref-head{display:block}.statusstrip{display:grid}.heading{padding:24px 0}.panel{padding:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{--bg:#0c1728;--paper:#17253b;--ink:#eef5fb;--muted:#b6c8d9;--line:#38506b;--accent:#72d7c2;--wash:#213650;--alert:#efb55a;--code:#15283c;--shadow:none}.network-shell{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr);gap:16px}.network-plot{height:450px;position:relative;border-radius:16px;background:radial-gradient(circle at 50% 50%,#234362,#142338);border:1px solid #36516d;overflow:hidden}.network-plot svg{width:100%;height:100%}.network-plot .netedge{stroke:#7299b2;opacity:.8;stroke-width:1.6}.network-plot .netnode{cursor:pointer;stroke:#6cc2cf;stroke-width:1.5;fill:#1c4960}.network-plot .netnode.selected{fill:#206f74;stroke:#f9d58d;stroke-width:3}.network-plot text{fill:white;font:13px system-ui;pointer-events:none;text-anchor:middle}.network-info .req-list{max-height:470px;overflow:auto}.network-info .req{grid-template-columns:90px 1fr}@media(max-width:920px){.network-shell{grid-template-columns:1fr}}</style></head><body><div class="app"><header class="topline"><a class="back" href="index.html" title="Back to ten approaches">← All approaches</a><div class="sourcelink"><span>Source pinned · <code>5caf059e8</code></span><a href="https://github.com/ejacklab/crow/blob/5caf059e80c49fee2208d278f9bcddc5bd419217/docs/draft/crow-objective-and-core-requirements.md" target="_blank" rel="noopener">Original Markdown ↗</a></div></header><div class="heading"><span class="eyebrow">DESIGN 04 / 10 · CROW</span><h1>Trace Network</h1><p class="lead">A clickable view of shared rules and the six feature groups.</p></div><div class="statusstrip" role="note"><span><b>Requirements:</b> Draft for EJ review</span><span><b>Additions:</b> 16 proposals, none approved</span><span><b>Checks:</b> none assigned (<code>[]</code>)</span></div><main><section class="content-section network-shell"><div class="network-plot" id="networkPlot"><svg viewBox="0 0 640 455" aria-label="C01 through C08 apply to each of the six CROW features" role="img"><text x="150" y="28">All-feature rules</text><text x="335" y="28">Six features</text><text x="525" y="28">Requirement count</text><line class="netedge" x1="150" y1="255" x2="335" y2="85"/><line class="netedge" x1="150" y1="255" x2="335" y2="142"/><line class="netedge" x1="150" y1="255" x2="335" y2="199"/><line class="netedge" x1="150" y1="255" x2="335" y2="256"/><line class="netedge" x1="150" y1="255" x2="335" y2="313"/><line class="netedge" x1="150" y1="255" x2="335" y2="370"/><circle class="netnode" cx="150" cy="255" r="49" data-node="common"/><text x="150" y="250">C01–C08</text><text x="150" y="268">shared</text><circle class="netnode" cx="335" cy="85" r="28" data-node="F01"/><text x="335" y="89">F01</text><text x="525" y="89">7 requirements</text><circle class="netnode" cx="335" cy="142" r="28" data-node="F02"/><text x="335" y="146">F02</text><text x="525" y="146">7 requirements</text><circle class="netnode" cx="335" cy="199" r="28" data-node="F03"/><text x="335" y="203">F03</text><text x="525" y="203">7 requirements</text><circle class="netnode" cx="335" cy="256" r="28" data-node="F04"/><text x="335" y="260">F04</text><text x="525" y="260">8 requirements</text><circle class="netnode" cx="335" cy="313" r="28" data-node="F05"/><text x="335" y="317">F05</text><text x="525" y="317">10 requirements</text><circle class="netnode" cx="335" cy="370" r="28" data-node="F06"/><text x="335" y="374">F06</text><text x="525" y="374">6 requirements</text></svg></div><aside class="network-info panel"><span class="eyebrow">SELECT A NODE</span><div id="networkContent"><h2>Shared rules apply to all features</h2><p>These lines reflect the document heading “Requirements for all features”; they do not assert dependencies between feature commands.</p><div class="req-list"><article class="req" data-id="C01"><span class="rid">C01</span><div class="rtext">CROW must change resources only within locations and resource types that EJ approves.</div></article><article class="req" data-id="C02"><span class="rid">C02</span><div class="rtext">CROW must use an approved policy for resource creation and removal. A recovery copy alone must not provide removal permission.</div></article><article class="req" data-id="C03"><span class="rid">C03</span><div class="rtext">If ownership, active use, or removal permission is unknown, CROW must protect the resource from automatic removal.</div></article><article class="req" data-id="C04"><span class="rid">C04</span><div class="rtext">CROW must keep its operations within approved limits for storage, scan scope, and run time.</div></article><article class="req" data-id="C05"><span class="rid">C05</span><div class="rtext">CROW must report each operation as complete, partial, or failed. It must give reasons for skipped or failed actions.</div></article><article class="req" data-id="C06"><span class="rid">C06</span><div class="rtext">CROW must return structured results and stable exit codes for each command.</div></article><article class="req" data-id="C07"><span class="rid">C07</span><div class="rtext">CROW must not treat an AI recommendation as EJ's approval.</div></article><article class="req" data-id="C08"><span class="rid">C08</span><div class="rtext">CROW must count retained resources and recovery data against the approved storage limits.</div></article></div></div></aside></section><div class="note">The lines are grouping links from the source. They are not implementation dependencies, approval links or a tested workflow.</div><section class="content-section" id="pending"><h2>Four pending decisions</h2><p class="muted">Unapproved decisions from the pinned document, not settled interface behavior.</p><div class="tablewrap"><table><thead><tr><th>ID</th><th>Decision</th><th>Requirements that it affects</th></tr></thead><tbody><tr><td>D01</td><td>Must agents create each controlled resource through <code>crow create</code>, and does a hook enforce this rule?</td><td>F01, P05</td></tr><tr><td>D02</td><td>Rule 1 in <code>~/AGENTS.md</code> says &quot;Never delete&quot;. Does permanent removal by CROW replace this rule, or is it an exception to it?</td><td>F05-R05, F05-R10</td></tr><tr><td>D03</td><td>Which free space must removal release: space on the WSL filesystem, space on the Windows drive, or both?</td><td>F05-R08, P13</td></tr><tr><td>D04</td><td>What is a removal permission? Proposed term PT01 gives one answer.</td><td>C02, C03, F05-R01, P01</td></tr></tbody></table></div></section><section class="content-section" id="proposals"><h2>Sixteen proposed additions</h2><p><strong>Proposal for EJ review. None approved.</strong> These P identifiers do not change the current draft requirements.</p><div class="tablewrap"><table><thead><tr><th>ID</th><th>For</th><th>Proposed requirement</th><th>Depends on</th></tr></thead><tbody><tr><td>P01</td><td>All features</td><td>CROW must use a removal permission only if it identifies the removal plan and the approver.</td><td>D04, PT01</td></tr><tr><td>P02</td><td>All features</td><td>CROW must supply a list of its exit codes and the meaning of each code.</td><td>None</td></tr><tr><td>P03</td><td>All features</td><td>CROW must keep one set of resource records and task records. Each command must read and write only this set.</td><td>None</td></tr><tr><td>P04</td><td>F01</td><td>CROW must register a folder, branch, or worktree as one resource. CROW must not require a record for each file in a registered folder.</td><td>None</td></tr><tr><td>P05</td><td>F01</td><td>CROW must supply a check that a hook can use. The check must find creation of a controlled resource type that does not use <code>crow create</code>.</td><td>D01</td></tr><tr><td>P06</td><td>F01</td><td>CROW must identify a repeated request by a request identifier that the caller supplies.</td><td>None</td></tr><tr><td>P07</td><td>F02</td><td>A new session must be able to get the current state of each registered resource from <code>crow inspect</code> alone.</td><td>P03</td></tr><tr><td>P08</td><td>F02</td><td>CROW must report resource status from one fixed list of status values. The list is open.</td><td>None</td></tr><tr><td>P09</td><td>F03</td><td>CROW must keep a task record for each task that a resource record names. Only an explicit request must change the task state.</td><td>PT05</td></tr><tr><td>P10</td><td>F04</td><td>CROW must report each task that is not closed and has no recorded activity for a period that the policy sets. This report must not close the task or give removal permission.</td><td>P09, policy value for the period</td></tr><tr><td>P11</td><td>F04</td><td>CROW must evaluate resources on an explicit request. A policy can also set a schedule. F04-R07 applies to a scheduled evaluation.</td><td>None</td></tr><tr><td>P12</td><td>F04</td><td>If a required result is not at its approved destination, CROW must select <code>Review required</code> and identify the result that must move.</td><td>Policy value for required results</td></tr><tr><td>P13</td><td>F05</td><td>CROW must report the free space change on the WSL filesystem and on the Windows drive as two separate results. CROW must not report space that removal releases in WSL as space that it releases on Windows.</td><td>D03</td></tr><tr><td>P14</td><td>F05</td><td>For each removal action, CROW must record the method that protected the target from other operations. If CROW has no such method, it must skip the action and give this reason.</td><td>None</td></tr><tr><td>P15</td><td>F06</td><td>For a Git resource, CROW must restore the branch name, the commit, the worktree registration, and the changes that F05-R06 lists. For a file or folder, CROW must restore the content, the paths, and the file modes.</td><td>None</td></tr><tr><td>P16</td><td>F06</td><td>After a successful restore, CROW must create or update the resource record. The record must refer to the recovery data that CROW used.</td><td>None</td></tr></tbody></table></div></section></main><section class="fullref" id="complete"><div class="fullref-head"><div><span class="eyebrow">PRESERVED INFORMATION</span><h2>Complete source, unchanged</h2><p>Every approach includes the full authoritative document. Visual groupings are reading aids, not replacement requirements.</p></div><button class="open-raw" type="button" onclick="document.getElementById('rawDialog').showModal()">Show exact Markdown</button></div><details><summary>Read every source section, including all proposed additions and document notes</summary><div class="rendered-original"><h1>CROW: Objective and core requirements</h1>
+<h2>Objective</h2>
+<p>CROW must control the creation, retention, and removal of resources from development, beta tests, proofs of concept, and research.
+CROW must protect active work and required results, and remove resources only under rules that EJ approves.
+CROW must keep required recovery data for approved periods and measure the storage space that removal releases.</p>
+<h2>Core requirements</h2>
+<p>Status: Draft for EJ review.</p>
+<p>This document proposes the requirements below.
+The six features belong to one CROW tool.
+The command names specify a proposed interface.</p>
+<h3>Terms</h3>
+<ul>
+<li>Resource: A file, folder, branch, or worktree. A resource can contain other resources.</li>
+<li>Policy: Rules that EJ approves for resource creation, use, retention, recovery, and removal.</li>
+<li>Resource record: Data that identifies a resource, its location, its owner, its task, and its policy.</li>
+<li>Recovery data: Stored content and records that CROW needs to restore a specified resource version.</li>
+<li>Retention period: The time for which a policy requires CROW to keep a resource or its recovery data.</li>
+<li>Active work: Work that a task still needs. This includes paused work that the task must resume.</li>
+<li>Removal plan: A list of resource versions and proposed removal actions.</li>
+</ul>
+<h3>Requirements for all features</h3>
+<ul>
+<li>C01: CROW must change resources only within locations and resource types that EJ approves.</li>
+<li>C02: CROW must use an approved policy for resource creation and removal. A recovery copy alone must not provide removal permission.</li>
+<li>C03: If ownership, active use, or removal permission is unknown, CROW must protect the resource from automatic removal.</li>
+<li>C04: CROW must keep its operations within approved limits for storage, scan scope, and run time.</li>
+<li>C05: CROW must report each operation as complete, partial, or failed. It must give reasons for skipped or failed actions.</li>
+<li>C06: CROW must return structured results and stable exit codes for each command.</li>
+<li>C07: CROW must not treat an AI recommendation as EJ's approval.</li>
+<li>C08: CROW must count retained resources and recovery data against the approved storage limits.</li>
+</ul>
+<h3>F01: Create</h3>
+<p>Command: <code>crow create</code></p>
+<ul>
+<li>F01-R01: CROW must require the project, owner, task, purpose, resource type, and policy before it creates a resource.</li>
+<li>F01-R02: CROW must create the resource at an approved location and give it a unique identifier.</li>
+<li>F01-R03: After successful creation, CROW must return the resource identifier, location, and resource record. The record must include the creation time.</li>
+<li>F01-R04: CROW must refuse a path or branch name that would overwrite or take control of an unrelated resource.</li>
+<li>F01-R05: After successful creation, CROW must return the same result for repeated requests.
+It must not create a second resource for the same request.</li>
+<li>F01-R06: CROW must create repository copies and worktrees only when the policy permits them for the task.</li>
+<li>F01-R07: CROW must accept approved resource records for resources that already exist.
+It must not copy or recreate their content.
+It must keep missing historical facts marked as unknown.</li>
+</ul>
+<h3>F02: Inspect</h3>
+<p>Command: <code>crow inspect</code></p>
+<ul>
+<li>F02-R01: CROW must find registered resources and unregistered resources within the requested, approved scan scope.</li>
+<li>F02-R02: CROW must report each resource's location, size, owner, task, status, and policy. It must mark missing facts as unknown.</li>
+<li>F02-R03: CROW must report known active use and dependencies for each resource. It must identify the evidence for these findings.</li>
+<li>F02-R04: CROW must keep resource content and Git records unchanged during inspection.</li>
+<li>F02-R05: CROW must report scan limits, excluded locations, and access errors. It must not present a partial scan as complete.</li>
+<li>F02-R06: CROW must distinguish logical size, allocated storage, and estimated space available for release.
+Totals must not count the same allocated storage more than once.
+If shared storage prevents an exact total, CROW must report the uncertainty.</li>
+<li>F02-R07: CROW must identify the filesystem and measurement time for each disk space result. It must report WSL and Windows measurements separately.</li>
+</ul>
+<h3>F03: Finalize</h3>
+<p>Command: <code>crow finalize</code></p>
+<ul>
+<li>F03-R01: CROW must require an explicit request to close a task. A closed session or an old timestamp must not establish task completion.</li>
+<li>F03-R02: CROW must record whether the task succeeded, failed, or stopped before completion.</li>
+<li>F03-R03: For the recorded task outcome, CROW must identify the results, decisions, and evidence that the policy requires.</li>
+<li>F03-R04: Before task closure, CROW must make sure that each required result exists at its approved destination. Missing results must prevent closure.</li>
+<li>F03-R05: CROW must identify resources that active or paused tasks still need.</li>
+<li>F03-R06: CROW must record the closure time and the retention start event that the policy specifies.</li>
+<li>F03-R07: CROW must not remove temporary data or grant removal permission as part of task closure.</li>
+</ul>
+<h3>F04: Evaluate</h3>
+<p>Command: <code>crow evaluate</code></p>
+<ul>
+<li>F04-R01: CROW must compare current resource facts with an identified version of the approved policy.</li>
+<li>F04-R02: CROW must give each resource one result: <code>Keep</code>, <code>May retire</code>, or <code>Review required</code>. It must give the reason for that result.</li>
+<li>F04-R03: Age, file names, file extensions, missing paths, and Git merge status must not provide removal permission by themselves.</li>
+<li>F04-R04: If required facts are missing, CROW must select <code>Review required</code> and state which facts are missing.</li>
+<li>F04-R05: CROW must produce a removal plan with exact resource identifiers, observed versions, proposed actions, reasons, and estimated storage changes.</li>
+<li>F04-R06: For each removal action, CROW must state whether the policy requires recovery data.
+The plan must state when the policy permits removal of that recovery data.</li>
+<li>F04-R07: CROW must keep the inspected resources unchanged during evaluation. A <code>May retire</code> result must not execute the removal plan.</li>
+<li>F04-R08: CROW must identify recovery data and archived resources whose retention periods have ended.
+Expiry must not provide removal permission by itself.</li>
+</ul>
+<h3>F05: Retire</h3>
+<p>Command: <code>crow retire</code></p>
+<ul>
+<li>F05-R01: CROW must act only on the resource versions and actions that the removal permission covers.</li>
+<li>F05-R02: Before each action, CROW must compare the current resource identity and state with the removal plan.
+CROW must stop that action if the resource changed or active work still needs it.</li>
+<li>F05-R03: CROW must stop the action if it cannot protect the target from changes by other operations during removal.</li>
+<li>F05-R04: Before source removal, CROW must make sure that required recovery data can restore the specified resource version.
+If this check fails, CROW must keep the source.</li>
+<li>F05-R05: CROW must require separate permission for permanent removal.
+Permission to move a resource must not authorize permanent removal.
+An approved policy can supply this separate permission.</li>
+<li>F05-R06: CROW must protect required Git recovery data before it removes a branch, worktree, or worktree registration.
+This protection must cover any required staged changes, unstaged changes, untracked files, ignored files, detached history, and worktree records.
+It must keep Git records consistent with the completed action.</li>
+<li>F05-R07: CROW must record completed, skipped, and failed actions with their resource identifiers and recovery references.</li>
+<li>F05-R08: CROW must measure filesystem free space before and after retirement.
+It must report the observed change separately from estimated released space.
+If other activity affects the measurement, CROW must report the uncertainty.
+A move within one filesystem must not count as released space.</li>
+<li>F05-R09: CROW must protect required results and recovery data for their full retention periods.
+This protection must cover the target's contents and dependent resources.</li>
+<li>F05-R10: When an approved policy permits final removal, CROW must remove expired recovery data.
+This action must not create another recovery copy.
+Before this action, CROW must make sure that no protected resource needs that recovery data.</li>
+</ul>
+<h3>F06: Restore</h3>
+<p>Command: <code>crow restore</code></p>
+<ul>
+<li>F06-R01: CROW must accept a specific resource version and an approved destination for each restore request.</li>
+<li>F06-R02: Before restoration, CROW must make sure that the required recovery data exists and that CROW can read it.
+If recovery is impossible, CROW must report a failure and its cause.</li>
+<li>F06-R03: CROW must not overwrite current data without explicit permission.</li>
+<li>F06-R04: CROW must restore the content and metadata that the selected resource version requires.</li>
+<li>F06-R05: CROW must compare the restored resource with the selected recovery data before it reports success.
+It must record the restored resource's current location and ownership.</li>
+<li>F06-R06: If restoration fails, CROW must keep the available recovery data and report any partial result.
+CROW must not shorten the approved retention period after restoration.</li>
+</ul>
+<h3>Policy values to set</h3>
+<p>EJ must set these policy values before the affected operations can start:</p>
+<ul>
+<li>Approved locations and resource types.</li>
+<li>Required results and evidence for each task type.</li>
+<li>Retention periods and the events that start those periods.</li>
+<li>Permission for automatic removal and conditions that require a separate decision.</li>
+<li>Storage limits, minimum free space, scan limits, and run time limits.</li>
+<li>Evidence that establishes ownership, active use, and task closure.</li>
+</ul>
+<h3>Proposed additions from the requirements review</h3>
+<p>Status: Proposal for EJ review. None of these additions is approved.</p>
+<p>The requirements review of 2026-12-03 found the gaps below.
+Each addition has a <code>P</code> identifier. It does not change the requirements above.
+If EJ approves an addition, it moves to its feature and gets the next requirement ID of that feature.</p>
+<h4>Decisions for EJ</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Requirements that it affects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D01</td>
+<td>Must agents create each controlled resource through <code>crow create</code>, and does a hook enforce this rule?</td>
+<td>F01, P05</td>
+</tr>
+<tr>
+<td>D02</td>
+<td>Rule 1 in <code>~/AGENTS.md</code> says &quot;Never delete&quot;. Does permanent removal by CROW replace this rule, or is it an exception to it?</td>
+<td>F05-R05, F05-R10</td>
+</tr>
+<tr>
+<td>D03</td>
+<td>Which free space must removal release: space on the WSL filesystem, space on the Windows drive, or both?</td>
+<td>F05-R08, P13</td>
+</tr>
+<tr>
+<td>D04</td>
+<td>What is a removal permission? Proposed term PT01 gives one answer.</td>
+<td>C02, C03, F05-R01, P01</td>
+</tr>
+</tbody>
+</table>
+<h4>Proposed terms</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Proposed term</th>
+<th>Gap that it closes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PT01</td>
+<td>Removal permission: A record of EJ's approval for the actions in one identified removal plan, or a rule in an approved policy that gives this approval.</td>
+<td>C02, C03, and F05-R01 use this term. The Terms section does not define it.</td>
+</tr>
+<tr>
+<td>PT02</td>
+<td>Resource version: The state of a resource at one identified time. CROW must be able to find if the resource changed after that time.</td>
+<td>F04-R05, F05-R01, and F06-R01 use this term. The Terms section does not define it.</td>
+</tr>
+<tr>
+<td>PT03</td>
+<td>Owner: The person or agent that makes decisions about a resource.</td>
+<td>F01-R01 requires an owner. The Terms section does not define it.</td>
+</tr>
+<tr>
+<td>PT04</td>
+<td>Resource record: Add the project, purpose, resource type, status, and creation time to the data in this term.</td>
+<td>F01-R01, F01-R03, and F02-R02 use these facts. The term does not list them.</td>
+</tr>
+<tr>
+<td>PT05</td>
+<td>Task record: Data that identifies a task, its project, and its state. The state is active, paused, or closed.</td>
+<td>F03-R05 refers to active and paused tasks. No term or requirement records the task state.</td>
+</tr>
+</tbody>
+</table>
+<h4>Proposed requirements</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>For</th>
+<th>Proposed requirement</th>
+<th>Gap that it closes</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P01</td>
+<td>All features</td>
+<td>CROW must use a removal permission only if it identifies the removal plan and the approver.</td>
+<td>No requirement specifies the content of a removal permission.</td>
+<td>D04, PT01</td>
+</tr>
+<tr>
+<td>P02</td>
+<td>All features</td>
+<td>CROW must supply a list of its exit codes and the meaning of each code.</td>
+<td>C06 requires stable exit codes. No list makes this requirement possible to check.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>P03</td>
+<td>All features</td>
+<td>CROW must keep one set of resource records and task records. Each command must read and write only this set.</td>
+<td>No requirement specifies where CROW keeps its records. A second set of records can give a different resource state.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>P04</td>
+<td>F01</td>
+<td>CROW must register a folder, branch, or worktree as one resource. CROW must not require a record for each file in a registered folder.</td>
+<td>The unit of control is not clear. A resource can be one file or the folder that contains it.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>P05</td>
+<td>F01</td>
+<td>CROW must supply a check that a hook can use. The check must find creation of a controlled resource type that does not use <code>crow create</code>.</td>
+<td>No requirement covers a resource that an agent creates without CROW. F02-R01 finds such a resource only after its creation.</td>
+<td>D01</td>
+</tr>
+<tr>
+<td>P06</td>
+<td>F01</td>
+<td>CROW must identify a repeated request by a request identifier that the caller supplies.</td>
+<td>F01-R05 does not specify what makes two requests the same request.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>P07</td>
+<td>F02</td>
+<td>A new session must be able to get the current state of each registered resource from <code>crow inspect</code> alone.</td>
+<td>No requirement tells a new session where to find the current resource state.</td>
+<td>P03</td>
+</tr>
+<tr>
+<td>P08</td>
+<td>F02</td>
+<td>CROW must report resource status from one fixed list of status values. The list is open.</td>
+<td>F02-R02 reports a status. No requirement lists the permitted values.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>P09</td>
+<td>F03</td>
+<td>CROW must keep a task record for each task that a resource record names. Only an explicit request must change the task state.</td>
+<td>F03 closes a task. No requirement records that a task exists or what state it has.</td>
+<td>PT05</td>
+</tr>
+<tr>
+<td>P10</td>
+<td>F04</td>
+<td>CROW must report each task that is not closed and has no recorded activity for a period that the policy sets. This report must not close the task or give removal permission.</td>
+<td>A task that nobody closes stays open. C03 then protects its resources with no time limit, and no requirement reports this condition.</td>
+<td>P09, policy value for the period</td>
+</tr>
+<tr>
+<td>P11</td>
+<td>F04</td>
+<td>CROW must evaluate resources on an explicit request. A policy can also set a schedule. F04-R07 applies to a scheduled evaluation.</td>
+<td>No requirement specifies when evaluation occurs.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>P12</td>
+<td>F04</td>
+<td>If a required result is not at its approved destination, CROW must select <code>Review required</code> and identify the result that must move.</td>
+<td>The problem statement names three outcomes: keep, promote, or remove. The results in F04-R02 do not cover promotion.</td>
+<td>Policy value for required results</td>
+</tr>
+<tr>
+<td>P13</td>
+<td>F05</td>
+<td>CROW must report the free space change on the WSL filesystem and on the Windows drive as two separate results. CROW must not report space that removal releases in WSL as space that it releases on Windows.</td>
+<td>F05-R08 does not identify the filesystem that it measures. <code>~/AGENTS.md</code> records that the WSL2 disk file &quot;grows and does not shrink by itself&quot;.</td>
+<td>D03</td>
+</tr>
+<tr>
+<td>P14</td>
+<td>F05</td>
+<td>For each removal action, CROW must record the method that protected the target from other operations. If CROW has no such method, it must skip the action and give this reason.</td>
+<td>F05-R03 requires protection. It gives no result that a check can observe.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>P15</td>
+<td>F06</td>
+<td>For a Git resource, CROW must restore the branch name, the commit, the worktree registration, and the changes that F05-R06 lists. For a file or folder, CROW must restore the content, the paths, and the file modes.</td>
+<td>F06-R04 does not list the metadata that a restore must include.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>P16</td>
+<td>F06</td>
+<td>After a successful restore, CROW must create or update the resource record. The record must refer to the recovery data that CROW used.</td>
+<td>F06-R05 records location and ownership. No requirement gives the restored resource a resource record again.</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<h2>Document notes</h2>
+<p>This document uses one rule entry in EJJ MD File Format 1.
+The feature and requirement IDs identify sections in the Markdown body.
+The empty <code>checks</code> list records that this draft assigns no enforcement checks.
+Schema validation applies to the header.</p>
+<p>The text uses ASD-STE100 writing rules and defined software terms.
+A complete dictionary review remains open.</p>
+<p>The section &quot;Proposed additions from the requirements review&quot; records gaps from the review of 2026-12-03.
+Its tables do not use the five-part detail format of <code>~/AGENTS.md</code>. That conversion remains open for the full document.</p>
+<h2>References</h2>
+<ul>
+<li><a href="https://github.com/661818yijack/ejj-md-file-format/blob/main/SPEC.md">EJJ MD File Format 1 specification</a>.</li>
+<li><a href="https://github.com/661818yijack/ejj-md-file-format/blob/main/schema/standard-entry.schema.json">EJJ MD standards entry schema</a>.</li>
+<li><a href="https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf">ASD-STE100, Issue 9</a>.</li>
+<li><a href="https://github.com/andreafrancia/trash-cli/blob/master/README.rst">trash-cli documentation</a>.</li>
+</ul>
+<p>EJ's investigation, supplied in this conversation, provides the problem context.
+Implementation choices remain open.</p>
+</div></details></section><dialog id="rawDialog" aria-label="Exact Markdown source"><div class="dialog-top"><strong>Exact pinned Markdown · 5caf059e8</strong><button type="button" onclick="document.getElementById('rawDialog').close()">Close ×</button></div><pre class="rawcontent">---
+format_version: 1
+id: crow.requirements.core
+kind: rule
+category: correctness-and-safety
+severity: must
+checks: []
+---
+
+# CROW: Objective and core requirements
+
+## Objective
+
+CROW must control the creation, retention, and removal of resources from development, beta tests, proofs of concept, and research.
+CROW must protect active work and required results, and remove resources only under rules that EJ approves.
+CROW must keep required recovery data for approved periods and measure the storage space that removal releases.
+
+## Core requirements
+
+Status: Draft for EJ review.
+
+This document proposes the requirements below.
+The six features belong to one CROW tool.
+The command names specify a proposed interface.
+
+### Terms
+
+- Resource: A file, folder, branch, or worktree. A resource can contain other resources.
+- Policy: Rules that EJ approves for resource creation, use, retention, recovery, and removal.
+- Resource record: Data that identifies a resource, its location, its owner, its task, and its policy.
+- Recovery data: Stored content and records that CROW needs to restore a specified resource version.
+- Retention period: The time for which a policy requires CROW to keep a resource or its recovery data.
+- Active work: Work that a task still needs. This includes paused work that the task must resume.
+- Removal plan: A list of resource versions and proposed removal actions.
+
+### Requirements for all features
+
+- C01: CROW must change resources only within locations and resource types that EJ approves.
+- C02: CROW must use an approved policy for resource creation and removal. A recovery copy alone must not provide removal permission.
+- C03: If ownership, active use, or removal permission is unknown, CROW must protect the resource from automatic removal.
+- C04: CROW must keep its operations within approved limits for storage, scan scope, and run time.
+- C05: CROW must report each operation as complete, partial, or failed. It must give reasons for skipped or failed actions.
+- C06: CROW must return structured results and stable exit codes for each command.
+- C07: CROW must not treat an AI recommendation as EJ&#x27;s approval.
+- C08: CROW must count retained resources and recovery data against the approved storage limits.
+
+### F01: Create
+
+Command: `crow create`
+
+- F01-R01: CROW must require the project, owner, task, purpose, resource type, and policy before it creates a resource.
+- F01-R02: CROW must create the resource at an approved location and give it a unique identifier.
+- F01-R03: After successful creation, CROW must return the resource identifier, location, and resource record. The record must include the creation time.
+- F01-R04: CROW must refuse a path or branch name that would overwrite or take control of an unrelated resource.
+- F01-R05: After successful creation, CROW must return the same result for repeated requests.
+  It must not create a second resource for the same request.
+- F01-R06: CROW must create repository copies and worktrees only when the policy permits them for the task.
+- F01-R07: CROW must accept approved resource records for resources that already exist.
+  It must not copy or recreate their content.
+  It must keep missing historical facts marked as unknown.
+
+### F02: Inspect
+
+Command: `crow inspect`
+
+- F02-R01: CROW must find registered resources and unregistered resources within the requested, approved scan scope.
+- F02-R02: CROW must report each resource&#x27;s location, size, owner, task, status, and policy. It must mark missing facts as unknown.
+- F02-R03: CROW must report known active use and dependencies for each resource. It must identify the evidence for these findings.
+- F02-R04: CROW must keep resource content and Git records unchanged during inspection.
+- F02-R05: CROW must report scan limits, excluded locations, and access errors. It must not present a partial scan as complete.
+- F02-R06: CROW must distinguish logical size, allocated storage, and estimated space available for release.
+  Totals must not count the same allocated storage more than once.
+  If shared storage prevents an exact total, CROW must report the uncertainty.
+- F02-R07: CROW must identify the filesystem and measurement time for each disk space result. It must report WSL and Windows measurements separately.
+
+### F03: Finalize
+
+Command: `crow finalize`
+
+- F03-R01: CROW must require an explicit request to close a task. A closed session or an old timestamp must not establish task completion.
+- F03-R02: CROW must record whether the task succeeded, failed, or stopped before completion.
+- F03-R03: For the recorded task outcome, CROW must identify the results, decisions, and evidence that the policy requires.
+- F03-R04: Before task closure, CROW must make sure that each required result exists at its approved destination. Missing results must prevent closure.
+- F03-R05: CROW must identify resources that active or paused tasks still need.
+- F03-R06: CROW must record the closure time and the retention start event that the policy specifies.
+- F03-R07: CROW must not remove temporary data or grant removal permission as part of task closure.
+
+### F04: Evaluate
+
+Command: `crow evaluate`
+
+- F04-R01: CROW must compare current resource facts with an identified version of the approved policy.
+- F04-R02: CROW must give each resource one result: `Keep`, `May retire`, or `Review required`. It must give the reason for that result.
+- F04-R03: Age, file names, file extensions, missing paths, and Git merge status must not provide removal permission by themselves.
+- F04-R04: If required facts are missing, CROW must select `Review required` and state which facts are missing.
+- F04-R05: CROW must produce a removal plan with exact resource identifiers, observed versions, proposed actions, reasons, and estimated storage changes.
+- F04-R06: For each removal action, CROW must state whether the policy requires recovery data.
+  The plan must state when the policy permits removal of that recovery data.
+- F04-R07: CROW must keep the inspected resources unchanged during evaluation. A `May retire` result must not execute the removal plan.
+- F04-R08: CROW must identify recovery data and archived resources whose retention periods have ended.
+  Expiry must not provide removal permission by itself.
+
+### F05: Retire
+
+Command: `crow retire`
+
+- F05-R01: CROW must act only on the resource versions and actions that the removal permission covers.
+- F05-R02: Before each action, CROW must compare the current resource identity and state with the removal plan.
+  CROW must stop that action if the resource changed or active work still needs it.
+- F05-R03: CROW must stop the action if it cannot protect the target from changes by other operations during removal.
+- F05-R04: Before source removal, CROW must make sure that required recovery data can restore the specified resource version.
+  If this check fails, CROW must keep the source.
+- F05-R05: CROW must require separate permission for permanent removal.
+  Permission to move a resource must not authorize permanent removal.
+  An approved policy can supply this separate permission.
+- F05-R06: CROW must protect required Git recovery data before it removes a branch, worktree, or worktree registration.
+  This protection must cover any required staged changes, unstaged changes, untracked files, ignored files, detached history, and worktree records.
+  It must keep Git records consistent with the completed action.
+- F05-R07: CROW must record completed, skipped, and failed actions with their resource identifiers and recovery references.
+- F05-R08: CROW must measure filesystem free space before and after retirement.
+  It must report the observed change separately from estimated released space.
+  If other activity affects the measurement, CROW must report the uncertainty.
+  A move within one filesystem must not count as released space.
+- F05-R09: CROW must protect required results and recovery data for their full retention periods.
+  This protection must cover the target&#x27;s contents and dependent resources.
+- F05-R10: When an approved policy permits final removal, CROW must remove expired recovery data.
+  This action must not create another recovery copy.
+  Before this action, CROW must make sure that no protected resource needs that recovery data.
+
+### F06: Restore
+
+Command: `crow restore`
+
+- F06-R01: CROW must accept a specific resource version and an approved destination for each restore request.
+- F06-R02: Before restoration, CROW must make sure that the required recovery data exists and that CROW can read it.
+  If recovery is impossible, CROW must report a failure and its cause.
+- F06-R03: CROW must not overwrite current data without explicit permission.
+- F06-R04: CROW must restore the content and metadata that the selected resource version requires.
+- F06-R05: CROW must compare the restored resource with the selected recovery data before it reports success.
+  It must record the restored resource&#x27;s current location and ownership.
+- F06-R06: If restoration fails, CROW must keep the available recovery data and report any partial result.
+  CROW must not shorten the approved retention period after restoration.
+
+### Policy values to set
+
+EJ must set these policy values before the affected operations can start:
+
+- Approved locations and resource types.
+- Required results and evidence for each task type.
+- Retention periods and the events that start those periods.
+- Permission for automatic removal and conditions that require a separate decision.
+- Storage limits, minimum free space, scan limits, and run time limits.
+- Evidence that establishes ownership, active use, and task closure.
+
+### Proposed additions from the requirements review
+
+Status: Proposal for EJ review. None of these additions is approved.
+
+The requirements review of 2026-12-03 found the gaps below.
+Each addition has a `P` identifier. It does not change the requirements above.
+If EJ approves an addition, it moves to its feature and gets the next requirement ID of that feature.
+
+#### Decisions for EJ
+
+| ID | Decision | Requirements that it affects |
+| --- | --- | --- |
+| D01 | Must agents create each controlled resource through `crow create`, and does a hook enforce this rule? | F01, P05 |
+| D02 | Rule 1 in `~/AGENTS.md` says &quot;Never delete&quot;. Does permanent removal by CROW replace this rule, or is it an exception to it? | F05-R05, F05-R10 |
+| D03 | Which free space must removal release: space on the WSL filesystem, space on the Windows drive, or both? | F05-R08, P13 |
+| D04 | What is a removal permission? Proposed term PT01 gives one answer. | C02, C03, F05-R01, P01 |
+
+#### Proposed terms
+
+| ID | Proposed term | Gap that it closes |
+| --- | --- | --- |
+| PT01 | Removal permission: A record of EJ&#x27;s approval for the actions in one identified removal plan, or a rule in an approved policy that gives this approval. | C02, C03, and F05-R01 use this term. The Terms section does not define it. |
+| PT02 | Resource version: The state of a resource at one identified time. CROW must be able to find if the resource changed after that time. | F04-R05, F05-R01, and F06-R01 use this term. The Terms section does not define it. |
+| PT03 | Owner: The person or agent that makes decisions about a resource. | F01-R01 requires an owner. The Terms section does not define it. |
+| PT04 | Resource record: Add the project, purpose, resource type, status, and creation time to the data in this term. | F01-R01, F01-R03, and F02-R02 use these facts. The term does not list them. |
+| PT05 | Task record: Data that identifies a task, its project, and its state. The state is active, paused, or closed. | F03-R05 refers to active and paused tasks. No term or requirement records the task state. |
+
+#### Proposed requirements
+
+| ID | For | Proposed requirement | Gap that it closes | Depends on |
+| --- | --- | --- | --- | --- |
+| P01 | All features | CROW must use a removal permission only if it identifies the removal plan and the approver. | No requirement specifies the content of a removal permission. | D04, PT01 |
+| P02 | All features | CROW must supply a list of its exit codes and the meaning of each code. | C06 requires stable exit codes. No list makes this requirement possible to check. | None |
+| P03 | All features | CROW must keep one set of resource records and task records. Each command must read and write only this set. | No requirement specifies where CROW keeps its records. A second set of records can give a different resource state. | None |
+| P04 | F01 | CROW must register a folder, branch, or worktree as one resource. CROW must not require a record for each file in a registered folder. | The unit of control is not clear. A resource can be one file or the folder that contains it. | None |
+| P05 | F01 | CROW must supply a check that a hook can use. The check must find creation of a controlled resource type that does not use `crow create`. | No requirement covers a resource that an agent creates without CROW. F02-R01 finds such a resource only after its creation. | D01 |
+| P06 | F01 | CROW must identify a repeated request by a request identifier that the caller supplies. | F01-R05 does not specify what makes two requests the same request. | None |
+| P07 | F02 | A new session must be able to get the current state of each registered resource from `crow inspect` alone. | No requirement tells a new session where to find the current resource state. | P03 |
+| P08 | F02 | CROW must report resource status from one fixed list of status values. The list is open. | F02-R02 reports a status. No requirement lists the permitted values. | None |
+| P09 | F03 | CROW must keep a task record for each task that a resource record names. Only an explicit request must change the task state. | F03 closes a task. No requirement records that a task exists or what state it has. | PT05 |
+| P10 | F04 | CROW must report each task that is not closed and has no recorded activity for a period that the policy sets. This report must not close the task or give removal permission. | A task that nobody closes stays open. C03 then protects its resources with no time limit, and no requirement reports this condition. | P09, policy value for the period |
+| P11 | F04 | CROW must evaluate resources on an explicit request. A policy can also set a schedule. F04-R07 applies to a scheduled evaluation. | No requirement specifies when evaluation occurs. | None |
+| P12 | F04 | If a required result is not at its approved destination, CROW must select `Review required` and identify the result that must move. | The problem statement names three outcomes: keep, promote, or remove. The results in F04-R02 do not cover promotion. | Policy value for required results |
+| P13 | F05 | CROW must report the free space change on the WSL filesystem and on the Windows drive as two separate results. CROW must not report space that removal releases in WSL as space that it releases on Windows. | F05-R08 does not identify the filesystem that it measures. `~/AGENTS.md` records that the WSL2 disk file &quot;grows and does not shrink by itself&quot;. | D03 |
+| P14 | F05 | For each removal action, CROW must record the method that protected the target from other operations. If CROW has no such method, it must skip the action and give this reason. | F05-R03 requires protection. It gives no result that a check can observe. | None |
+| P15 | F06 | For a Git resource, CROW must restore the branch name, the commit, the worktree registration, and the changes that F05-R06 lists. For a file or folder, CROW must restore the content, the paths, and the file modes. | F06-R04 does not list the metadata that a restore must include. | None |
+| P16 | F06 | After a successful restore, CROW must create or update the resource record. The record must refer to the recovery data that CROW used. | F06-R05 records location and ownership. No requirement gives the restored resource a resource record again. | None |
+
+## Document notes
+
+This document uses one rule entry in EJJ MD File Format 1.
+The feature and requirement IDs identify sections in the Markdown body.
+The empty `checks` list records that this draft assigns no enforcement checks.
+Schema validation applies to the header.
+
+The text uses ASD-STE100 writing rules and defined software terms.
+A complete dictionary review remains open.
+
+The section &quot;Proposed additions from the requirements review&quot; records gaps from the review of 2026-12-03.
+Its tables do not use the five-part detail format of `~/AGENTS.md`. That conversion remains open for the full document.
+
+## References
+
+- [EJJ MD File Format 1 specification](https://github.com/661818yijack/ejj-md-file-format/blob/main/SPEC.md).
+- [EJJ MD standards entry schema](https://github.com/661818yijack/ejj-md-file-format/blob/main/schema/standard-entry.schema.json).
+- [ASD-STE100, Issue 9](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf).
+- [trash-cli documentation](https://github.com/andreafrancia/trash-cli/blob/master/README.rst).
+
+EJ&#x27;s investigation, supplied in this conversation, provides the problem context.
+Implementation choices remain open.
+
+</pre></dialog><footer class="footer"><span>CROW · 10 Develop-stage reading experiments</span><span>Source: 5caf059e80c4 · No simulated passes, changes, or approvals</span></footer></div><script type="application/json" id="model-data">{"features": [{"id": "F01", "name": "Create", "command": "crow create", "requirements": [{"id": "F01-R01", "text": "CROW must require the project, owner, task, purpose, resource type, and policy before it creates a resource."}, {"id": "F01-R02", "text": "CROW must create the resource at an approved location and give it a unique identifier."}, {"id": "F01-R03", "text": "After successful creation, CROW must return the resource identifier, location, and resource record. The record must include the creation time."}, {"id": "F01-R04", "text": "CROW must refuse a path or branch name that would overwrite or take control of an unrelated resource."}, {"id": "F01-R05", "text": "After successful creation, CROW must return the same result for repeated requests. It must not create a second resource for the same request."}, {"id": "F01-R06", "text": "CROW must create repository copies and worktrees only when the policy permits them for the task."}, {"id": "F01-R07", "text": "CROW must accept approved resource records for resources that already exist. It must not copy or recreate their content. It must keep missing historical facts marked as unknown."}]}, {"id": "F02", "name": "Inspect", "command": "crow inspect", "requirements": [{"id": "F02-R01", "text": "CROW must find registered resources and unregistered resources within the requested, approved scan scope."}, {"id": "F02-R02", "text": "CROW must report each resource's location, size, owner, task, status, and policy. It must mark missing facts as unknown."}, {"id": "F02-R03", "text": "CROW must report known active use and dependencies for each resource. It must identify the evidence for these findings."}, {"id": "F02-R04", "text": "CROW must keep resource content and Git records unchanged during inspection."}, {"id": "F02-R05", "text": "CROW must report scan limits, excluded locations, and access errors. It must not present a partial scan as complete."}, {"id": "F02-R06", "text": "CROW must distinguish logical size, allocated storage, and estimated space available for release. Totals must not count the same allocated storage more than once. If shared storage prevents an exact total, CROW must report the uncertainty."}, {"id": "F02-R07", "text": "CROW must identify the filesystem and measurement time for each disk space result. It must report WSL and Windows measurements separately."}]}, {"id": "F03", "name": "Finalize", "command": "crow finalize", "requirements": [{"id": "F03-R01", "text": "CROW must require an explicit request to close a task. A closed session or an old timestamp must not establish task completion."}, {"id": "F03-R02", "text": "CROW must record whether the task succeeded, failed, or stopped before completion."}, {"id": "F03-R03", "text": "For the recorded task outcome, CROW must identify the results, decisions, and evidence that the policy requires."}, {"id": "F03-R04", "text": "Before task closure, CROW must make sure that each required result exists at its approved destination. Missing results must prevent closure."}, {"id": "F03-R05", "text": "CROW must identify resources that active or paused tasks still need."}, {"id": "F03-R06", "text": "CROW must record the closure time and the retention start event that the policy specifies."}, {"id": "F03-R07", "text": "CROW must not remove temporary data or grant removal permission as part of task closure."}]}, {"id": "F04", "name": "Evaluate", "command": "crow evaluate", "requirements": [{"id": "F04-R01", "text": "CROW must compare current resource facts with an identified version of the approved policy."}, {"id": "F04-R02", "text": "CROW must give each resource one result: `Keep`, `May retire`, or `Review required`. It must give the reason for that result."}, {"id": "F04-R03", "text": "Age, file names, file extensions, missing paths, and Git merge status must not provide removal permission by themselves."}, {"id": "F04-R04", "text": "If required facts are missing, CROW must select `Review required` and state which facts are missing."}, {"id": "F04-R05", "text": "CROW must produce a removal plan with exact resource identifiers, observed versions, proposed actions, reasons, and estimated storage changes."}, {"id": "F04-R06", "text": "For each removal action, CROW must state whether the policy requires recovery data. The plan must state when the policy permits removal of that recovery data."}, {"id": "F04-R07", "text": "CROW must keep the inspected resources unchanged during evaluation. A `May retire` result must not execute the removal plan."}, {"id": "F04-R08", "text": "CROW must identify recovery data and archived resources whose retention periods have ended. Expiry must not provide removal permission by itself."}]}, {"id": "F05", "name": "Retire", "command": "crow retire", "requirements": [{"id": "F05-R01", "text": "CROW must act only on the resource versions and actions that the removal permission covers."}, {"id": "F05-R02", "text": "Before each action, CROW must compare the current resource identity and state with the removal plan. CROW must stop that action if the resource changed or active work still needs it."}, {"id": "F05-R03", "text": "CROW must stop the action if it cannot protect the target from changes by other operations during removal."}, {"id": "F05-R04", "text": "Before source removal, CROW must make sure that required recovery data can restore the specified resource version. If this check fails, CROW must keep the source."}, {"id": "F05-R05", "text": "CROW must require separate permission for permanent removal. Permission to move a resource must not authorize permanent removal. An approved policy can supply this separate permission."}, {"id": "F05-R06", "text": "CROW must protect required Git recovery data before it removes a branch, worktree, or worktree registration. This protection must cover any required staged changes, unstaged changes, untracked files, ignored files, detached history, and worktree records. It must keep Git records consistent with the completed action."}, {"id": "F05-R07", "text": "CROW must record completed, skipped, and failed actions with their resource identifiers and recovery references."}, {"id": "F05-R08", "text": "CROW must measure filesystem free space before and after retirement. It must report the observed change separately from estimated released space. If other activity affects the measurement, CROW must report the uncertainty. A move within one filesystem must not count as released space."}, {"id": "F05-R09", "text": "CROW must protect required results and recovery data for their full retention periods. This protection must cover the target's contents and dependent resources."}, {"id": "F05-R10", "text": "When an approved policy permits final removal, CROW must remove expired recovery data. This action must not create another recovery copy. Before this action, CROW must make sure that no protected resource needs that recovery data."}]}, {"id": "F06", "name": "Restore", "command": "crow restore", "requirements": [{"id": "F06-R01", "text": "CROW must accept a specific resource version and an approved destination for each restore request."}, {"id": "F06-R02", "text": "Before restoration, CROW must make sure that the required recovery data exists and that CROW can read it. If recovery is impossible, CROW must report a failure and its cause."}, {"id": "F06-R03", "text": "CROW must not overwrite current data without explicit permission."}, {"id": "F06-R04", "text": "CROW must restore the content and metadata that the selected resource version requires."}, {"id": "F06-R05", "text": "CROW must compare the restored resource with the selected recovery data before it reports success. It must record the restored resource's current location and ownership."}, {"id": "F06-R06", "text": "If restoration fails, CROW must keep the available recovery data and report any partial result. CROW must not shorten the approved retention period after restoration."}]}], "common": [{"id": "C01", "text": "CROW must change resources only within locations and resource types that EJ approves."}, {"id": "C02", "text": "CROW must use an approved policy for resource creation and removal. A recovery copy alone must not provide removal permission."}, {"id": "C03", "text": "If ownership, active use, or removal permission is unknown, CROW must protect the resource from automatic removal."}, {"id": "C04", "text": "CROW must keep its operations within approved limits for storage, scan scope, and run time."}, {"id": "C05", "text": "CROW must report each operation as complete, partial, or failed. It must give reasons for skipped or failed actions."}, {"id": "C06", "text": "CROW must return structured results and stable exit codes for each command."}, {"id": "C07", "text": "CROW must not treat an AI recommendation as EJ's approval."}, {"id": "C08", "text": "CROW must count retained resources and recovery data against the approved storage limits."}], "decisions": [{"ID": "D01", "Decision": "Must agents create each controlled resource through `crow create`, and does a hook enforce this rule?", "Requirements that it affects": "F01, P05"}, {"ID": "D02", "Decision": "Rule 1 in `~/AGENTS.md` says \"Never delete\". Does permanent removal by CROW replace this rule, or is it an exception to it?", "Requirements that it affects": "F05-R05, F05-R10"}, {"ID": "D03", "Decision": "Which free space must removal release: space on the WSL filesystem, space on the Windows drive, or both?", "Requirements that it affects": "F05-R08, P13"}, {"ID": "D04", "Decision": "What is a removal permission? Proposed term PT01 gives one answer.", "Requirements that it affects": "C02, C03, F05-R01, P01"}], "terms": [["Resource", "A file, folder, branch, or worktree. A resource can contain other resources."], ["Policy", "Rules that EJ approves for resource creation, use, retention, recovery, and removal."], ["Resource record", "Data that identifies a resource, its location, its owner, its task, and its policy."], ["Recovery data", "Stored content and records that CROW needs to restore a specified resource version."], ["Retention period", "The time for which a policy requires CROW to keep a resource or its recovery data."], ["Active work", "Work that a task still needs. This includes paused work that the task must resume."], ["Removal plan", "A list of resource versions and proposed removal actions."]], "proposedTerms": [{"ID": "PT01", "Proposed term": "Removal permission: A record of EJ's approval for the actions in one identified removal plan, or a rule in an approved policy that gives this approval.", "Gap that it closes": "C02, C03, and F05-R01 use this term. The Terms section does not define it."}, {"ID": "PT02", "Proposed term": "Resource version: The state of a resource at one identified time. CROW must be able to find if the resource changed after that time.", "Gap that it closes": "F04-R05, F05-R01, and F06-R01 use this term. The Terms section does not define it."}, {"ID": "PT03", "Proposed term": "Owner: The person or agent that makes decisions about a resource.", "Gap that it closes": "F01-R01 requires an owner. The Terms section does not define it."}, {"ID": "PT04", "Proposed term": "Resource record: Add the project, purpose, resource type, status, and creation time to the data in this term.", "Gap that it closes": "F01-R01, F01-R03, and F02-R02 use these facts. The term does not list them."}, {"ID": "PT05", "Proposed term": "Task record: Data that identifies a task, its project, and its state. The state is active, paused, or closed.", "Gap that it closes": "F03-R05 refers to active and paused tasks. No term or requirement records the task state."}], "proposals": [{"ID": "P01", "For": "All features", "Proposed requirement": "CROW must use a removal permission only if it identifies the removal plan and the approver.", "Gap that it closes": "No requirement specifies the content of a removal permission.", "Depends on": "D04, PT01"}, {"ID": "P02", "For": "All features", "Proposed requirement": "CROW must supply a list of its exit codes and the meaning of each code.", "Gap that it closes": "C06 requires stable exit codes. No list makes this requirement possible to check.", "Depends on": "None"}, {"ID": "P03", "For": "All features", "Proposed requirement": "CROW must keep one set of resource records and task records. Each command must read and write only this set.", "Gap that it closes": "No requirement specifies where CROW keeps its records. A second set of records can give a different resource state.", "Depends on": "None"}, {"ID": "P04", "For": "F01", "Proposed requirement": "CROW must register a folder, branch, or worktree as one resource. CROW must not require a record for each file in a registered folder.", "Gap that it closes": "The unit of control is not clear. A resource can be one file or the folder that contains it.", "Depends on": "None"}, {"ID": "P05", "For": "F01", "Proposed requirement": "CROW must supply a check that a hook can use. The check must find creation of a controlled resource type that does not use `crow create`.", "Gap that it closes": "No requirement covers a resource that an agent creates without CROW. F02-R01 finds such a resource only after its creation.", "Depends on": "D01"}, {"ID": "P06", "For": "F01", "Proposed requirement": "CROW must identify a repeated request by a request identifier that the caller supplies.", "Gap that it closes": "F01-R05 does not specify what makes two requests the same request.", "Depends on": "None"}, {"ID": "P07", "For": "F02", "Proposed requirement": "A new session must be able to get the current state of each registered resource from `crow inspect` alone.", "Gap that it closes": "No requirement tells a new session where to find the current resource state.", "Depends on": "P03"}, {"ID": "P08", "For": "F02", "Proposed requirement": "CROW must report resource status from one fixed list of status values. The list is open.", "Gap that it closes": "F02-R02 reports a status. No requirement lists the permitted values.", "Depends on": "None"}, {"ID": "P09", "For": "F03", "Proposed requirement": "CROW must keep a task record for each task that a resource record names. Only an explicit request must change the task state.", "Gap that it closes": "F03 closes a task. No requirement records that a task exists or what state it has.", "Depends on": "PT05"}, {"ID": "P10", "For": "F04", "Proposed requirement": "CROW must report each task that is not closed and has no recorded activity for a period that the policy sets. This report must not close the task or give removal permission.", "Gap that it closes": "A task that nobody closes stays open. C03 then protects its resources with no time limit, and no requirement reports this condition.", "Depends on": "P09, policy value for the period"}, {"ID": "P11", "For": "F04", "Proposed requirement": "CROW must evaluate resources on an explicit request. A policy can also set a schedule. F04-R07 applies to a scheduled evaluation.", "Gap that it closes": "No requirement specifies when evaluation occurs.", "Depends on": "None"}, {"ID": "P12", "For": "F04", "Proposed requirement": "If a required result is not at its approved destination, CROW must select `Review required` and identify the result that must move.", "Gap that it closes": "The problem statement names three outcomes: keep, promote, or remove. The results in F04-R02 do not cover promotion.", "Depends on": "Policy value for required results"}, {"ID": "P13", "For": "F05", "Proposed requirement": "CROW must report the free space change on the WSL filesystem and on the Windows drive as two separate results. CROW must not report space that removal releases in WSL as space that it releases on Windows.", "Gap that it closes": "F05-R08 does not identify the filesystem that it measures. `~/AGENTS.md` records that the WSL2 disk file \"grows and does not shrink by itself\".", "Depends on": "D03"}, {"ID": "P14", "For": "F05", "Proposed requirement": "For each removal action, CROW must record the method that protected the target from other operations. If CROW has no such method, it must skip the action and give this reason.", "Gap that it closes": "F05-R03 requires protection. It gives no result that a check can observe.", "Depends on": "None"}, {"ID": "P15", "For": "F06", "Proposed requirement": "For a Git resource, CROW must restore the branch name, the commit, the worktree registration, and the changes that F05-R06 lists. For a file or folder, CROW must restore the content, the paths, and the file modes.", "Gap that it closes": "F06-R04 does not list the metadata that a restore must include.", "Depends on": "None"}, {"ID": "P16", "For": "F06", "Proposed requirement": "After a successful restore, CROW must create or update the resource record. The record must refer to the recovery data that CROW used.", "Gap that it closes": "F06-R05 records location and ownership. No requirement gives the restored resource a resource record again.", "Depends on": "None"}], "policies": ["Approved locations and resource types.", "Required results and evidence for each task type.", "Retention periods and the events that start those periods.", "Permission for automatic removal and conditions that require a separate decision.", "Storage limits, minimum free space, scan limits, and run time limits.", "Evidence that establishes ownership, active use, and task closure."], "version": "5caf059e80c49fee2208d278f9bcddc5bd419217", "sourceUrl": "https://github.com/ejacklab/crow/blob/5caf059e80c49fee2208d278f9bcddc5bd419217/docs/draft/crow-objective-and-core-requirements.md", "status": "Draft for EJ review", "proposalsStatus": "None approved"}</script><script>
+const model=JSON.parse(document.getElementById('model-data').textContent);
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function requirements(v){return `<div class="req-list">${v.map(r=>`<article class="req"><span class="rid">${esc(r.id)}</span><div class="rtext">${esc(r.text)}</div></article>`).join('')}</div>`;}
+function featureView(f){return `<div class="feature-block"><span class="eyebrow">${esc(f.id)} · ${f.requirements.length} obligations</span><h3>${esc(f.name)}</h3><code>${esc(f.command)}</code>${requirements(f.requirements)}</div>`;}
+const atlas=document.getElementById('atlasNav');
+if(atlas){const show=(key)=>{
+ let title='',content=''; const f=model.features.find(x=>x.id===key);
+ if(f){title=f.id+' · '+f.name;content=featureView(f)}
+ else if(key==='common'){title='Requirements for all features';content=requirements(model.common)}
+ else if(key==='objective'){title='Objective';content=document.querySelector('meta[name="objective-rendered"]').content}
+ else if(key==='decisions'){title='Four decisions for EJ — pending';content=table(model.decisions)}
+ else if(key==='proposals'){title='Sixteen proposed additions — none approved';content=table(model.proposals)}
+ else if(key==='terms'){title='Seven defined terms';content=model.terms.map(x=>`<p><b>${esc(x[0])}:</b> ${esc(x[1])}</p>`).join('')}
+ document.getElementById('atlasTitle').textContent=title;document.getElementById('atlasContent').innerHTML=content;
+ atlas.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.view===key));};
+ atlas.addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)show(b.dataset.view)});
+}
+function table(rows){if(!rows.length)return '';let keys=Object.keys(rows[0]);return `<div class="tablewrap"><table><thead><tr>${keys.map(k=>'<th>'+esc(k)+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+keys.map(k=>'<td>'+esc(row[k]||'')+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;}
+const net=document.getElementById('networkPlot');if(net){net.addEventListener('click',e=>{const n=e.target.closest('[data-node]');if(!n)return;
+ const key=n.getAttribute('data-node');net.querySelectorAll('.netnode').forEach(x=>x.classList.toggle('selected',x===n));
+ const target=document.getElementById('networkContent');if(key==='common')target.innerHTML='<h2>C01–C08 apply to all six features</h2>'+requirements(model.common);
+ else {const f=model.features.find(x=>x.id===key);target.innerHTML=featureView(f)};
+ });}
+const rail=document.getElementById('workRail');if(rail){let step=0;
+ const update=()=>{const f=model.features[step];document.getElementById('workCount').textContent=`STEP ${step+1} / 6`;
+ document.getElementById('workProgress').style.width=((step+1)/6*100)+'%';document.getElementById('workContent').innerHTML=featureView(f);
+ rail.querySelectorAll('[data-step]').forEach((x,i)=>x.classList.toggle('active',i===step));
+ document.getElementById('workPrev').disabled=step===0;document.getElementById('workNext').disabled=step===5;};
+ rail.addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b){step=+b.dataset.step;update();}});
+ document.getElementById('workPrev').addEventListener('click',()=>{step=Math.max(0,step-1);update()});
+ document.getElementById('workNext').addEventListener('click',()=>{step=Math.min(5,step+1);update()});update();}
+const fl=document.getElementById('featureLeft');if(fl){fl.value='F03';document.getElementById('featureRight').value='F05';
+ const draw=()=>{['Left','Right'].forEach((side,i)=>{const f=model.features.find(x=>x.id===document.getElementById('feature'+side).value);document.getElementById((i?'right':'left')+'Content').innerHTML=featureView(f);});};
+ fl.addEventListener('change',draw);document.getElementById('featureRight').addEventListener('change',draw);draw();}
+document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d)d.close();});});
+</script></body></html>
