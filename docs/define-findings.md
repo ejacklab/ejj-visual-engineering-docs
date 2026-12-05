@@ -1,9 +1,9 @@
 # Define — Human-readable EJJ engineering documentation
 
-**Status:** Draft for human review  
+**Status:** Confirmed — Define complete (approved by EJ, 2026-12-05)  
 **Date:** 2026-12-05  
 **Input:** Completed Discovery findings from the conversation and the existing research catalogue.  
-**Decision:** Problem sufficiently defined to proceed to Develop after review; no presentation design or implementation approved.
+**Decision:** Define is confirmed complete. Proceed to Develop when requested; no presentation design or implementation has been approved.
 
 ## 1. Problem statement
 
@@ -47,7 +47,7 @@ No numerical improvement target has yet been agreed; later evaluation must speci
 
 ## 5. Readiness decision
 
-**Define is sufficiently complete as a draft for human review.** All five outputs are available and no further broad Discovery or questionnaire is needed to describe the problem. Remaining unknowns—relative benefit of visual combinations, individual preferences and maintenance cost—are matters for subsequent evaluation, not blockers to drafting this definition.
+**Define is confirmed complete and approved.** All five outputs are available and no further broad Discovery or questionnaire is needed to describe the problem. Remaining unknowns—relative benefit of visual combinations, individual preferences and maintenance cost—are matters for subsequent evaluation, not blockers to completion of Define.
 
 **Next stage:** Develop, when EJ chooses to proceed: compare a small number of candidate human presentations against the *same* authoritative EJJ source, without presupposing which method wins.
 
