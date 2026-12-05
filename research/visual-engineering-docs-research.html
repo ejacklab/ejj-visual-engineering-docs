@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Engineering Docs Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research report for one engineer to review, evidence before claims
+   IDEA an engineering datasheet: exact panels, ruled tables, a status strip
+   PICTURE a map of the 22 methods by evidence strength and family, top three marked
+   COLOUR white ground, cobalt title strip, black ink, pale cobalt zones; green/red/amber only for status
+   TYPE Space Grotesk 600 for headings, Inter for text
+   LAYOUT strip with finding and figures, the map full width beneath; sections in one column with examples as panels */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#e7eaf6);--mute:light-dark(#4a5068,#a3abc6);--blue:light-dark(#1240e0,#5b7cff);--zone:light-dark(#eef2ff,#131a33);--line:light-dark(#d5dbf0,#262f52);--pass:light-dark(#0b7a43,#3ccf86);--fail:light-dark(#c62a1f,#ff6b5e);--unk:light-dark(#9a6200,#f0b44c);--card:light-dark(#ffffff,#0f1429)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(24px,3vw,32px);margin-top:.2em}
+h3{font-size:20px;margin-top:1.2em}
+p{margin:.5em 0 .9em;max-width:72ch}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:#1240e0;color:#fff}
+.strip p{color:#e3e9ff;font-size:17px}
+.strip a{color:#fff}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:22px}
+.fg{border-top:1px solid rgba(255,255,255,.45);padding-top:8px}
+.fg b{display:block;font:600 clamp(28px,3.6vw,40px)/1 "Space Grotesk",sans-serif}
+.fg span{font-size:14px;color:#dbe3ff}
+nav.scroll{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 12px;border-radius:6px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--zone)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.map{display:grid;grid-template-columns:9.5em repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.map .hd{font-size:13px;color:var(--mute);font-weight:600;padding:4px}
+.map .rl{font-size:13px;font-weight:600;padding:8px 4px;border-top:2px solid var(--ink)}
+.map .cell{background:var(--zone);border-radius:6px;padding:6px;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;min-height:64px}
+.chip{font-size:13px;line-height:1.25;padding:4px 7px;border-radius:5px;background:var(--card);border:1px solid var(--line)}
+.chip.top{background:var(--blue);color:#fff;border-color:var(--blue)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin-top:10px}
+.panel{border:1px solid var(--line);border-radius:10px;padding:clamp(14px,2vw,22px);margin:18px 0;background:var(--card)}
+.panel>h3:first-child{margin-top:0}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}
+.note{background:var(--zone);border-radius:8px;padding:12px 14px;font-size:15px}
+.note p{margin:.3em 0}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 7px;border-radius:4px;border:1px solid currentColor;white-space:nowrap}
+.ev3{color:var(--pass)}.ev2{color:var(--blue)}.ev1{color:var(--unk)}
+.PASS{color:var(--pass);font-weight:600}.FAIL{color:var(--fail);font-weight:600}.UNKNOWN{color:var(--unk);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-weight:600;font-size:13.5px;background:var(--zone)}
+.scroll{overflow-x:auto}
+td.c,th.c{text-align:center}
+.gap{background:color-mix(in srgb,var(--fail) 14%,transparent)}
+.warn{background:color-mix(in srgb,var(--unk) 16%,transparent)}
+button,select{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font:13px Inter,sans-serif;fill:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px}
+.cards .k{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.cards .k b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+details{border-top:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cols3>div{border-radius:8px;padding:10px 12px;background:var(--zone)}
+.cols3 ul{margin:.3em 0;padding-left:1.1em}
+.bar{height:22px;display:flex;border-radius:4px;overflow:hidden;background:var(--zone)}
+.bar i{display:block;height:100%}
+.rk{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:6px 0;font-size:14.5px}
+.rk .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--blue);height:32px}
+.sl{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14.5px}
+.tree{list-style:none;padding-left:0;margin:0}
+.tree ul{list-style:none;padding-left:22px;border-left:2px solid var(--line);margin:4px 0 4px 8px}
+.tree li{padding:4px 0}
+.arch{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.box{flex:1 1 11em;border:2px solid var(--ink);border-radius:8px;padding:10px;background:var(--card)}
+.box.ext{border-style:dashed;color:var(--mute)}
+.box.sys{border-color:var(--blue)}
+.box small{display:block;color:var(--mute);font-size:13px}
+.arw{align-self:center;font-size:22px;color:var(--mute)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;min-height:34px}
+.dots{letter-spacing:1px;white-space:nowrap;font-size:13px}
+.mt th{position:sticky;top:0}
+.mt td:first-child,.mt th:first-child{position:sticky;left:0;background:var(--card);z-index:1}
+.mt th:first-child{background:var(--zone)}
+ol.refs{font-size:14px;padding-left:1.4em}
+ol.refs li{margin:4px 0;overflow-wrap:anywhere}
+.small{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.cols3{grid-template-columns:minmax(0,1fr)}.map{grid-template-columns:minmax(0,1fr)}.map .hd{display:none}.map .cell::before{content:attr(data-f);display:block;width:100%;font-size:12.5px;color:var(--mute);font-weight:600}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute);flex:none;max-width:45%}.rk{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.6em}.sl{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.6em}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .25s}}
+</style>
+</head>
+<body>
+
+<header class="band strip">
+<div class="wrap">
+<h1>No single visual format wins. The best evidence favours grids, executable behaviour views and decision-first layering.</h1>
+<p>Research for EJ, 5 December 2026. Exploratory and for human review. I compared 22 presentation methods against your 12 criteria, using studies from HCI, cognitive science and software engineering, and built working examples of the promising ones on one shared engineering example taken from your requirements standard.</p>
+<p>The strongest finding is that the right format depends on the task: diagrams win for finding and recognising structure, text wins or ties for recall and deep problem solving, and expertise can reverse a benefit. No study I found tests these methods on AI-written specs, so every recommendation below is a transfer from related evidence, marked as such.</p>
+<div class="figs">
+<div class="fg"><b>22</b><span>methods compared</span></div>
+<div class="fg"><b>10</b><span>working examples on one shared case</span></div>
+<div class="fg"><b>4</b><span>parallel research tracks</span></div>
+<div class="fg"><b>0</b><span>studies found on reviewing AI-written specs visually</span></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#landscape">Landscape</a><a href="#evidence">What the evidence says</a><a href="#examples">Examples</a><a href="#matrix">Comparison matrix</a><a href="#recs">By document type</a><a href="#top3">Top three</a><a href="#tools">Tools</a><a href="#limits">Limits and questions</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="landscape">
+<div class="wrap">
+<h2>Most methods rest on practitioner reports; a handful have controlled studies behind them</h2>
+<p>Each method sits in a family (columns) and at the strength of the evidence behind it (rows). Blue marks the methods that make up the top three recommendations. Evidence strength is about the method in general, mostly from students and short tasks, not about expert engineers reviewing AI-written documents.</p>
+<div class="map" id="map"></div>
+<div class="legend"><span><span class="tag ev3">Strong</span> controlled experiments or meta-analyses in a related setting</span><span><span class="tag ev2">Some</span> small experiments, case studies or user studies</span><span><span class="tag ev1">Thin</span> practitioner reports or vendor claims only</span></div>
+</div>
+</section>
+
+<section class="band" id="evidence" style="background:var(--zone)">
+<div class="wrap">
+<h2>What the evidence says, and what it does not</h2>
+<div class="two">
+<div>
+<h3>Findings with experimental support</h3>
+<ul>
+<li><b>Format should fit the task.</b> In a BPMN vs text experiment (N=167), diagrams won on search and recognition with large effects, text won on recall, and problem solving showed no difference. <span class="tag ev3">Controlled experiment</span> [4]</li>
+<li><b>Not every diagram helps.</b> A meta-analysis of 12 UML experiments found no overall comprehension effect: design-level models helped slightly, analysis-level models hurt. <span class="tag ev3">Meta-analysis</span> [5][6]</li>
+<li><b>Expertise reverses benefits.</b> Text added to diagrams helped novices strongly and hurt trained readers, with effects flipping by 0.5 to 3 standard deviations. For an expert reviewer, prose that restates a diagram is a cost. <span class="tag ev3">Review of experiments</span> [3]</li>
+<li><b>Decision tables beat trees and rules</b> for accuracy, speed and confidence when reading conditional logic. <span class="tag ev3">Controlled experiment</span> [12][13]</li>
+<li><b>State machines produced fewer test-design errors</b> than activity diagrams, although readers rated them harder. Self-rated understanding correlated weakly with measured understanding. <span class="tag ev3">Controlled experiment, n=84</span> [14]</li>
+<li><b>How the reader engages matters more than what the picture shows.</b> In algorithm visualisation, studies where learners predicted, changed or built found effects far more often than studies of passive viewing. <span class="tag ev3">Meta-study of 24 experiments</span> [10]</li>
+<li><b>Worked examples with concrete data</b> improve learning (g = 0.48 across 55 studies, mathematics). <span class="tag ev3">Meta-analysis</span> [11]</li>
+<li><b>Engagement is not comprehension.</b> Scrollytelling and animated narratives raised engagement but comprehension stayed equal to text, and text was most time-efficient. <span class="tag ev3">Controlled experiments</span> [16][17][18]</li>
+<li><b>Preference is not performance.</b> Showing AI reasoning as an expandable argument graph reduced over-trust and improved error correction on verbal tasks, while users rated it lower and more effortful. <span class="tag ev3">Controlled experiment, N=204</span> [19]</li>
+</ul>
+</div>
+<div>
+<h3>Assumptions and myths to discard</h3>
+<div class="note">
+<p><b>"Visuals are processed 60,000 times faster."</b> No source has ever been found. [20]</p>
+<p><b>"Learning styles" or matching format to a "visual learner".</b> No adequate evidence for the matching claim. [21] Being a visual thinker is a real preference that affects willingness to read, but performance is predicted by task and format fit, and by expertise.</p>
+<p><b>Shneiderman's "overview first, details on demand".</b> A widely used heuristic, not a validated law. Overview plus detail studies show mixed, task-specific results, and hiding detail in separate views hurt questions about that detail. [7][8][15]</p>
+<p><b>"Physics of Notations".</b> A useful checklist; notations redesigned by it showed no clear gain in later tests. [9]</p>
+</div>
+<h3>AI-generated visuals in 2025–2026</h3>
+<p>LLMs produce syntactically valid Mermaid and PlantUML almost always, but make semantic errors exactly where a reviewer needs accuracy: missing or wrong relationships, control flow and error paths. A multi-agent C4 generator's semantic consistency fell from 61% to 8%. LLM judges score diagrams higher than humans do. [22][23][24]</p>
+<p>LLM requirement checkers catch pairwise contradictions well on synthetic data but miss most other quality issues (median recall around 0.33 in one 2026 benchmark). An AI "no issues found" should be read as UNKNOWN. [25][26]</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="examples">
+<div class="wrap">
+<h2>Ten working examples on one shared engineering case</h2>
+<p>To compare methods fairly, every example below shows the same small case: the <code>records.import</code> example from the EJJ requirements standard (reject an import with duplicate identifiers without changing stored records). Requirements r1 and r2 come from that file. <b>Everything else here, r3 to r5, designs, tests, scores and results, is invented sample content</b> to show how each view behaves, including deliberate gaps and contradictions.</p>
+
+<div class="panel">
+<h3>1. Decision-first problem card with layered detail</h3>
+<div class="two">
+<div>
+<p style="font-size:18px;margin-top:0"><b>Decision needed:</b> accept r1 to r5 as the import baseline? <span class="FAIL">Not yet:</span> one test fails and two requirements have no evidence.</p>
+<div class="cards">
+<div class="k"><b>Current behaviour</b>Imports with repeated IDs are accepted; the last record silently wins.</div>
+<div class="k"><b>Expected behaviour</b>The import is rejected and stored records stay unchanged.</div>
+<div class="k"><b>Gap</b>No duplicate check before writing.</div>
+<div class="k"><b>Impact</b>Ambiguous records reach downstream reports.</div>
+<div class="k"><b>Evidence</b>fictional.import.problem</div>
+<div class="k"><b>Unknowns</b>Behaviour when two imports run at once.</div>
+</div>
+<details><summary>Scope</summary>
+<div class="cols3">
+<div><b>In scope</b><ul><li>Duplicate IDs inside one file</li><li>IDs already stored</li><li>Error message naming the ID</li></ul></div>
+<div><b>Out of scope</b><ul><li>Merging duplicate records</li><li>Schema migration</li></ul></div>
+<div><b>Assumptions</b><ul><li>Files fit one transaction</li><li>IDs are case-sensitive <span class="UNKNOWN">(unconfirmed)</span></li></ul></div>
+</div></details>
+<details><summary>Provenance of each field</summary><p class="small">Problem text: records.import (EJJ requirements standard, examples/software.md). Other fields: sample. The six fields follow the problem definition in ejj-engineering docs/design/rrdp/01-requirements.md.</p></details>
+</div>
+<div class="note">
+<p><b>Method:</b> bottom line up front, then a fixed set of fields, then detail on demand.</p>
+<p><b>Evidence:</b> <span class="tag ev1">Thin</span> BLUF and pyramid writing have no controlled studies; overview plus detail results are mixed [7]. A 2026 developer survey asked for summary by default with detail on demand [15].</p>
+<p><b>Caution:</b> keep anything a reviewer must check visible; hidden detail hurt answers about that detail [8].</p>
+<p><b>Cost:</b> low; can be generated from YAML front matter.</p>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<h3>2. Requirement status table with traceability gaps highlighted</h3>
+<div class="row"><button id="gapBtn" type="button">Show only rows with gaps</button><span class="small">Click a requirement to trace it in example 3.</span></div>
+<div class="scroll"><table class="stack" id="trace"></table></div>
+<div class="note" style="margin-top:12px">
+<p><b>Method:</b> one row per requirement ID: type, design links, verification, and a PASS / FAIL / UNKNOWN result with its evidence. Gaps are computed, not spotted by eye.</p>
+<p><b>Evidence:</b> <span class="tag ev2">Some</span> Matrices give a quick overview but fail at scale; treemap or tree views were rated better for editing links (n=15) [27]. A fast textual trace validator cut trace-error fixing from hours to minutes at Elektrobit [28].</p>
+<p><b>Fit:</b> your front matter already holds IDs, <code>derives_from</code>, <code>use_cases</code> and <code>verification</code>, so this table can be generated and checked in CI.</p>
+</div>
+</div>
+
+<div class="panel">
+<h3>3. Trace lanes: the same data as a local graph</h3>
+<div class="fig" id="laneFig" style="min-height:300px"><svg id="lane" role="img" aria-label="Trace lanes from problem to requirement to design to evidence"></svg></div>
+<p class="small" id="laneNote"></p>
+<div class="note">
+<p><b>Method:</b> a neighbourhood graph around one requirement, laid out in fixed lanes. Missing links show as dashed red stubs.</p>
+<p><b>Evidence:</b> <span class="tag ev1">Thin</span> Global graph views (Obsidian style) are widely criticised as decorative; users report value only from local, filtered views [29]. Graphs pay off when queried for orphans and missing links, not when browsed. Sphinx-Needs <code>needflow</code> with <code>root_id</code> does this [30].</p>
+</div>
+</div>
+
+<div class="panel">
+<h3>4. Coverage grid: requirement aspects</h3>
+<div class="scroll"><table id="aspect"></table></div>
+<p class="small">Aspects are the six coverage lenses defined in the requirements standard's SPEC.md. An empty column is a question, not necessarily an error.</p>
+<div class="note">
+<p><b>Method:</b> requirements × a fixed checklist dimension (aspects, CRUD operations, interfaces as in an N² chart). Empty cells surface what nobody wrote.</p>
+<p><b>Evidence:</b> <span class="tag ev1">Thin</span> Long practitioner use in NASA and INCOSE systems engineering for N² charts [31]; no comprehension studies found.</p>
+</div>
+</div>
+
+<div class="panel">
+<h3>5. Decision table with automatic gap and conflict check</h3>
+<div class="row"><button id="dtDraft" type="button" class="on">Agent's draft</button><button id="dtFixed" type="button">After review</button></div>
+<div class="scroll"><table id="dt"></table></div>
+<h3 style="font-size:16px">Every combination of conditions</h3>
+<div class="scroll"><table id="dtCheck"></table></div>
+<div class="note" style="margin-top:12px">
+<p><b>Method:</b> conditions as columns, one rule per row, a declared hit policy (here: exactly one rule must match). A checker enumerates every combination.</p>
+<p><b>Evidence:</b> <span class="tag ev3">Strong</span> Decision tables beat trees and rules on accuracy, time and confidence [12]; tables helped construction more than comprehension [13]. DMN hit policies make overlaps detectable [32].</p>
+<p><b>What the draft shows:</b> prose would read "reject duplicates, otherwise store" and look fine. The table exposes one contradiction and one missing case.</p>
+</div>
+</div>
+
+<div class="panel">
+<h3>6. State machine you click through</h3>
+<div class="fig" id="smFig" style="min-height:320px"><svg id="sm" role="img" aria-label="Import state machine"></svg></div>
+<div class="row" id="smBtns"></div>
+<p id="smLog" class="small"></p>
+<div class="note">
+<p><b>Method:</b> an executable state machine rendered as a diagram, where the reviewer fires events and sees which paths have been exercised. Stately Sketch (2026, MIT) does this from XState or Mermaid text [33].</p>
+<p><b>Evidence:</b> <span class="tag ev3">Strong</span> for state machines over activity diagrams in test design [14]; <span class="tag ev3">Strong</span> that active use beats viewing [10]. No study of simulators for spec review.</p>
+</div>
+</div>
+
+<div class="panel">
+<h3>7. Step-through trace with concrete data: predict, then reveal</h3>
+<p style="margin-top:0">Algorithm (from design D1): walk the file's IDs, keeping a set of IDs seen so far. If an ID is already in the set, reject the whole import before any write.</p>
+<div class="row"><b>Input:</b><span class="chipset" id="trIn"></span></div>
+<div class="row"><b>Seen set:</b><span class="chipset" id="trSet"></span></div>
+<p id="trQ" style="font-weight:600"></p>
+<div class="row"><button id="trYes" type="button">Already seen</button><button id="trNo" type="button">New ID</button><button id="trBack" type="button">Back</button><button id="trReset" type="button">Reset</button></div>
+<p id="trFb" class="small" aria-live="polite"></p>
+<div class="scroll"><table id="trT"></table></div>
+<div class="note" style="margin-top:12px">
+<p><b>Method:</b> a trace table of input, state after each step and output, generated by a test so it cannot drift, with the reader predicting each step.</p>
+<p><b>Evidence:</b> <span class="tag ev3">Strong</span> for worked examples and stepping tools in education [11][34]; prediction is the "responding" level of engagement [10]. In one 2025 study, 9 of 15 users changed a verdict to "incorrect" after a visual walk-through exposed a flaw the text hid [35].</p>
+</div>
+</div>
+
+<div class="panel">
+<h3>8. Alternatives: veto gate first, then weighted contributions and how robust the winner is</h3>
+<div class="two">
+<div>
+<div id="veto"></div>
+<h3 style="font-size:16px">Weights</h3>
+<div id="sliders"></div>
+<h3 style="font-size:16px">Weighted score, split by criterion</h3>
+<div id="contrib"></div>
+<div class="legend" id="cLegend"></div>
+<h3 style="font-size:16px">How often each option wins if weights vary by up to ±50%</h3>
+<div id="robust"></div>
+</div>
+<div class="note">
+<p><b>Method:</b> hard requirements as a pass/fail gate before any scoring; a stacked bar showing why the leader leads; a rank-robustness view from randomised weights, as in your alternatives-comparison method (veto gate, Monte Carlo rank sensitivity).</p>
+<p><b>Evidence:</b> <span class="tag ev2">Some</span> ValueCharts, LineUp and WeightLifter are tool papers with light evaluation [36][37][38]. A 2023 review found visual decision tools rarely measure decision quality [39]. Pugh-style comparison is best used to prompt hybrids and further investigation, not as an oracle [40].</p>
+<p><b>Avoid:</b> radar charts; shape depends on axis order, and radial layouts were slower and less accurate than Cartesian ones [41].</p>
+<p class="small">Scores are sample values.</p>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<h3>9. Architecture you zoom into, one level at a time</h3>
+<div class="row" id="archBtns"></div>
+<div class="arch" id="arch"></div>
+<p class="small" id="archNote"></p>
+<div class="note">
+<p><b>Method:</b> C4-style levels (context, containers, components) from one text model; each box carries the requirement IDs it serves. LikeC4 and Structurizr DSL render this from text [42][43].</p>
+<p><b>Evidence:</b> <span class="tag ev2">Some</span> Case study: short C4 introductions sufficed and built shared understanding, but cross-cutting concerns such as security were poorly handled [44]. Design-level models help comprehension slightly [6]. For checking correctness, flat views beat splitting detail across drill-downs [8].</p>
+</div>
+</div>
+
+<div class="panel">
+<h3>10. Claim and evidence map for acceptance</h3>
+<ul class="tree" id="claims"></ul>
+<div class="note" style="margin-top:12px">
+<p><b>Method:</b> a top claim broken into sub-claims per requirement, each backed by evidence, with open defeaters (reasons the claim might still be wrong) shown. Goal Structuring Notation is the formal version.</p>
+<p><b>Evidence:</b> <span class="tag ev2">Some</span> GSN has practitioner adoption but no controlled comprehension study; practitioners gain confidence mostly from defeaters and peer review [45]. Argument mapping training improves critical thinking (effect about 0.7, weak pooled evidence) [46].</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="matrix" style="background:var(--zone)">
+<div class="wrap">
+<h2>Comparison matrix: 22 methods against your 12 criteria</h2>
+<p>Ratings are <b>my assessment</b> on a three-point scale (more dots is better; for cognitive load and cost, more dots means lower load or lower cost). The evidence column says what backs each method. Where no study measured a criterion, the rating is a judgment from the method's mechanics.</p>
+<div class="row"><label for="sortBy">Sort by</label><select id="sortBy"></select><label for="fam">Family</label><select id="fam"></select></div>
+<div class="scroll" style="max-height:80vh"><table class="mt" id="mtab"></table></div>
+</div>
+</section>
+
+<section class="band" id="recs">
+<div class="wrap">
+<h2>Recommended methods for each engineering document type</h2>
+<p>Primary methods have the better evidence or fit; secondary methods are for specific needs. Examples refer to the panels above.</p>
+<div class="scroll"><table class="stack" id="recT"></table></div>
+</div>
+</section>
+
+<section class="band" id="top3" style="background:var(--zone)">
+<div class="wrap">
+<h2>Top three overall approaches</h2>
+<div class="cols3" style="gap:16px">
+<div style="background:var(--card);border:2px solid var(--blue)">
+<h3 style="margin-top:0">1. Views generated from one structured text source, checked before they are drawn</h3>
+<p>Keep requirements, designs and evidence as Markdown with IDs (as your standard already does), validate links in CI, and generate the status table, coverage grid and local trace graph from it.</p>
+<p><b>Why:</b> serves criteria 8 to 12 best; diffable and AI-writable; gaps are computed rather than spotted. Strongest support is practitioner evidence for fast textual validators [28] and studies favouring matrices for overview and local graphs for tracing [27].</p>
+<p><b>Risk:</b> a matrix stops working at scale; switch to trees or local graphs.</p>
+</div>
+<div style="background:var(--card);border:2px solid var(--blue)">
+<h3 style="margin-top:0">2. Executable behaviour views: decision tables, clickable state machines, step-through traces</h3>
+<p>Put branching logic in decision tables with a declared hit policy, lifecycles in state machines a reviewer can click through, and algorithms in traces with concrete data, generated by tests.</p>
+<p><b>Why:</b> the strongest experimental evidence in this review [10][11][12][14], directly serves algorithms and decision logic, and every format has a text source that can be checked mechanically.</p>
+<p><b>Risk:</b> LLMs make most mistakes in error paths; the checker, not the picture, catches them.</p>
+</div>
+<div style="background:var(--card);border:2px solid var(--blue)">
+<h3 style="margin-top:0">3. Decision-first layered pages, with trade-offs shown as robustness</h3>
+<p>Open each document with the decision or status and its reason, keep check-critical detail visible, and fold the rest. For alternatives, show the veto gate, why the leader leads, and how stable that ranking is.</p>
+<p><b>Why:</b> targets criteria 1 to 3 and 9 for a time-pressed reviewer; matches what developers ask for [15] and your own MCDA practice.</p>
+<p><b>Risk:</b> the weakest evidence of the three; summary-first is a heuristic and visual decision tools are under-evaluated [7][39].</p>
+</div>
+</div>
+<p style="margin-top:18px"><b>Not in the top three, and why:</b> scrollytelling and animation raise engagement without raising comprehension and are costly to keep current; global knowledge-graph views are mostly decorative; AI auto-generated wikis and diagrams are useful drafts but not trustworthy without human review.</p>
+</div>
+</section>
+
+<section class="band" id="tools">
+<div class="wrap">
+<h2>Existing tools and technologies</h2>
+<div class="scroll"><table class="stack" id="toolT"></table></div>
+<p class="small">Licences and status as reported by the sources at the time of research. SpecFlow reached end of life in December 2024, a reminder that closed report formats can disappear [47].</p>
+</div>
+</section>
+
+<section class="band" id="limits" style="background:var(--zone)">
+<div class="wrap">
+<h2>Limits of this research and open questions</h2>
+<div class="two">
+<div>
+<h3>Limits</h3>
+<ul>
+<li>Almost all evidence comes from students, short tasks and small samples, with high variation between studies. Effects on experienced engineers in hour-long reviews are largely unknown.</li>
+<li>No study found compares how reviewers detect defects in AI-written specs shown as diagrams, interactive views or prose.</li>
+<li>The research tools hit a page-fetch limit. A few sources were seen only as search results and are marked "listing only" in the sources list: notably Li and Maalej 2012 on traceability views, LineUp's user study, and Höffler and Leutner's animation meta-analysis.</li>
+<li>Commercial requirements tools (Polarion, Jama, codebeamer, ReqView) were not evaluated.</li>
+<li>The matrix ratings are judgments. They are a starting point for discussion, not measurements.</li>
+<li>One 2026 benchmark reports conflicting figures in its abstract and body (47% vs 33%); I quote the body.</li>
+</ul>
+</div>
+<div>
+<h3>Open questions</h3>
+<ul>
+<li>Does a per-requirement PASS / FAIL / UNKNOWN table with a coverage grid measurably raise defect detection over prose for your documents? A small in-house test with seeded defects, measuring detection rate and time, would answer this better than the literature can.</li>
+<li>Do clickable state machines and step-through traces help an expert reviewer, or mainly novices? Expertise reversal suggests the answer could differ.</li>
+<li>How should Chinese principle names and English operational meanings be shown together without adding load?</li>
+<li>Which views should be generated by tools and which written by the agent? Generated views cannot drift; agent-written ones carry semantic error risk.</li>
+<li>Where does a matrix stop working for your repositories, by count of requirements?</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="wrap">
+<h2>Sources</h2>
+<p class="small">Labels: (read) opened by the research tools; (listing only) seen as a search result, claim limited to what was visible.</p>
+<ol class="refs" id="refs"></ol>
+<h3>Reference repositories read</h3>
+<ul class="small"><li><a href="https://github.com/ejacklab/ejj-engineering">ejacklab/ejj-engineering</a>: RRDP design docs, methodology traceability, evidence records.</li><li><a href="https://github.com/661818yijack/ej-engineering-foundations">661818yijack/ej-engineering-foundations</a>: principles F01 to F07, methods including alternatives comparison and value of information.</li><li><a href="https://github.com/661818yijack/ejj-requirements-standard">661818yijack/ejj-requirements-standard</a>: SPEC.md, schema and examples; source of the shared case.</li></ul>
+</div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Methods ---------- */
+const FAM=['Structure and layering','Tables and grids','Behaviour and logic','Decisions and trade-offs','Exploration and narrative'];
+const CRIT=['Ease of understanding','Low cognitive load','Reading time','Retention','Technical accuracy','Complex algorithms','Levels of detail','Finds gaps and contradictions','Supports decisions','Markdown, Git and AI fit','Automation potential','Low generation and upkeep cost'];
+const EVL={3:['Strong','ev3'],2:['Some','ev2'],1:['Thin','ev1']};
+const M=[
+['Decision-first layered page (BLUF, details on demand)',0,1,[3,3,3,2,2,1,3,1,3,3,3,3],'Overview+detail mixed; developer survey 2026',true],
+['Multi-level architecture views (C4, LikeC4, Structurizr)',0,2,[3,2,2,2,2,1,3,2,2,3,2,2],'C4 case study; design-level UML meta-analysis',false],
+['Scope board and context diagram',0,1,[3,3,3,2,2,1,1,2,2,3,3,3],'Indirect: low-notation visuals suit untrained readers',false],
+['Goal and impact trees (impact map, opportunity tree, i*/KAOS)',0,2,[2,2,2,2,2,1,2,2,3,3,2,2],'Goal models more comprehensible but slower (79 students)',false],
+['Decision tables (DMN or Markdown) with hit policy',1,3,[3,3,3,2,3,2,1,3,2,3,3,3],'Controlled experiments favour tables',true],
+['Requirement status and traceability table',1,2,[2,2,3,2,3,1,2,3,3,3,3,3],'Usability study; practitioner validator evidence',true],
+['Coverage grids (aspects, CRUD, N² interfaces)',1,1,[2,2,3,1,2,1,1,3,2,3,3,3],'Practitioner use in systems engineering',true],
+['Decision matrix heatmap or Pugh matrix',1,2,[3,3,3,2,2,1,1,2,3,3,3,3],'Simulation study; theoretical critiques',false],
+['Executable state machine with click-through',2,3,[2,2,2,2,3,2,2,3,2,3,2,2],'Fewer test errors than activity diagrams',true],
+['Step-through traces with concrete data',2,3,[3,3,2,3,3,3,2,2,2,3,3,3],'Worked-example meta-analyses (education)',true],
+['Algorithm animation',2,3,[2,2,1,2,2,3,1,1,1,1,1,1],'Meta-study: mixed, depends on engagement',false],
+['Diagrams as code (Mermaid, D2, PlantUML)',2,2,[2,2,2,2,1,2,1,1,1,3,3,3],'UML meta-analysis mixed; LLM error benchmarks',false],
+['Formal model with counterexample view (TLA+, Alloy, FRET)',2,1,[1,1,1,2,3,3,2,3,2,2,1,1],'Tool case studies; no user studies',false],
+['Property-based test views (Tyche)',2,2,[2,2,2,1,3,2,2,3,2,2,2,2],'User study: better judgment of test quality',false],
+['Weight sensitivity and rank robustness (ValueCharts, LineUp, SMAA)',3,2,[2,2,2,2,3,1,2,1,3,2,3,2],'Tool papers; field under-evaluated',true],
+['Argument or claim-evidence map (IBIS, GSN)',3,2,[2,1,1,2,2,1,2,3,3,2,2,1],'Training effect ~0.7; graph rationale reduced over-trust',false],
+['Decision records with a log or timeline (ADR)',3,2,[3,3,3,2,2,1,2,1,3,3,3,3],'Student experiment: short Nygard ADRs scored better',false],
+['Reactive notebook or what-if explorable (marimo, Observable)',4,1,[2,2,1,2,2,3,3,1,3,2,2,1],'Indirect engagement evidence only',false],
+['Scrollytelling and narrative visualisation',4,3,[3,2,1,2,2,2,1,1,1,1,1,1],'Engagement up, comprehension equal to text',false],
+['Story maps, storyboards and comics',4,2,[3,3,2,2,2,1,2,2,2,2,2,2],'Small experiment and industrial case studies',false],
+['Knowledge graph views (global vs queried)',4,1,[1,1,1,1,2,1,2,3,2,3,3,2],'Practitioner critiques; value only when queried',false],
+['AI-generated wikis and diagrams (DeepWiki, Eraser)',4,2,[3,2,3,1,1,2,2,1,1,2,3,3],'Benchmarks show semantic errors; LLM judges lenient',false]
+];
+let mh='<div class="hd"></div>'+FAM.map(f=>'<div class="hd">'+esc(f)+'</div>').join('');
+for(const lv of [3,2,1]){
+  mh+='<div class="rl"><span class="tag '+EVL[lv][1]+'">'+EVL[lv][0]+'</span></div>';
+  FAM.forEach((f,fi)=>{mh+='<div class="cell" data-f="'+esc(f)+'">'+M.filter(m=>m[1]===fi&&m[2]===lv).map(m=>'<span class="chip'+(m[5]?' top':'')+'">'+esc(m[0])+'</span>').join('')+'</div>'});
+}
+$('map').innerHTML=mh;
+
+const dots=n=>'●'.repeat(n)+'○'.repeat(3-n);
+$('sortBy').innerHTML='<option value="-1">Family</option><option value="-2">Evidence strength</option><option value="-3">Total of all criteria</option>'+CRIT.map((c,i)=>'<option value="'+i+'">'+esc(c)+'</option>').join('');
+$('fam').innerHTML='<option value="-1">All families</option>'+FAM.map((f,i)=>'<option value="'+i+'">'+esc(f)+'</option>').join('');
+const drawM=()=>{
+  const s=+$('sortBy').value,f=+$('fam').value;
+  const tot=m=>m[3].reduce((a,b)=>a+b,0);
+  let r=M.filter(m=>f<0||m[1]===f).slice();
+  if(s===-2)r.sort((a,b)=>b[2]-a[2]);else if(s===-3)r.sort((a,b)=>tot(b)-tot(a));else if(s>=0)r.sort((a,b)=>b[3][s]-a[3][s]);
+  $('mtab').innerHTML='<thead><tr><th>Method</th><th>Evidence</th>'+CRIT.map((c,i)=>'<th class="c" title="'+esc(c)+'">'+(i+1)+'. '+esc(c)+'</th>').join('')+'<th class="c">Total</th></tr></thead><tbody>'+r.map(m=>'<tr><td><b>'+esc(m[0])+'</b><br><span class="small">'+esc(FAM[m[1]])+'</span></td><td><span class="tag '+EVL[m[2]][1]+'">'+EVL[m[2]][0]+'</span><br><span class="small">'+esc(m[4])+'</span></td>'+m[3].map(v=>'<td class="c"><span class="dots" aria-label="'+v+' of 3">'+dots(v)+'</span></td>').join('')+'<td class="c">'+tot(m)+'</td></tr>').join('')+'</tbody>';
+};
+$('sortBy').addEventListener('change',drawM);$('fam').addEventListener('change',drawM);drawM();
+
+/* ---------- Shared sample data ---------- */
+const REQ=[
+ {id:'r1',type:'functional',aspect:'error-and-filter',text:'If an import contains duplicate identifiers, reject it without changing stored records.',src:'standard',des:['D1','D2'],ev:{id:'T1',m:'test',st:'PASS',note:'Duplicate fixture rejected; store unchanged'}},
+ {id:'r2',type:'functional',aspect:'processing-logic',text:'When a valid import has only new unique identifiers, store the supplied records.',src:'standard',des:['D1'],ev:{id:'T2',m:'test',st:'PASS',note:'Unique fixture stored and matches'}},
+ {id:'r3',type:'functional',aspect:'error-and-filter',text:'If an import contains an identifier already stored, reject it and name the identifier.',src:'sample',des:['D1'],ev:{id:'T3',m:'test',st:'FAIL',note:'Rejected, but message omits the identifier'}},
+ {id:'r4',type:'quality',aspect:'data',text:'An import of one million records completes within 60 seconds.',src:'sample',des:['D3'],ev:null},
+ {id:'r5',type:'constraint',aspect:'integration',text:'Use the existing storage engine; add no new database.',src:'sample',des:[],ev:null}
+];
+const DES={D1:'Seen-set duplicate check before writing',D2:'One transaction around all writes',D3:'Streamed parsing'};
+const status=r=>r.ev?r.ev.st:'UNKNOWN';
+const gaps=r=>{const g=[];if(!r.des.length)g.push('no design');if(!r.ev)g.push('no evidence');if(r.ev&&r.ev.st==='FAIL')g.push('failing');return g};
+let onlyGaps=false,selReq='r1';
+const drawTrace=()=>{
+  const rows=REQ.filter(r=>!onlyGaps||gaps(r).length);
+  $('trace').innerHTML='<thead><tr><th>ID</th><th>Type</th><th>Statement</th><th>Design</th><th>Verification</th><th>Result</th><th>Gaps</th></tr></thead><tbody>'+rows.map(r=>{const g=gaps(r);return '<tr data-id="'+r.id+'" style="cursor:pointer'+(r.id===selReq?';outline:2px solid var(--blue);outline-offset:-2px':'')+'"><td data-l="ID"><b>'+r.id+'</b>'+(r.src==='sample'?' <span class="small">sample</span>':'')+'</td><td data-l="Type">'+r.type+'</td><td data-l="Statement">'+esc(r.text)+'</td><td data-l="Design" class="'+(r.des.length?'':'gap')+'">'+(r.des.join(', ')||'none')+'</td><td data-l="Verification" class="'+(r.ev?'':'gap')+'">'+(r.ev?esc(r.ev.id+': '+r.ev.note):'none recorded')+'</td><td data-l="Result" class="'+status(r)+'">'+status(r)+'</td><td data-l="Gaps" class="'+(g.length?'warn':'')+'">'+(g.join(', ')||'none')+'</td></tr>'}).join('')+'</tbody>';
+};
+$('trace').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(!tr)return;selReq=tr.dataset.id;drawTrace();drawLane()});
+$('gapBtn').addEventListener('click',()=>{onlyGaps=!onlyGaps;$('gapBtn').classList.toggle('on',onlyGaps);$('gapBtn').textContent=onlyGaps?'Show all rows':'Show only rows with gaps';drawTrace()});
+drawTrace();
+
+/* ---------- Trace lanes ---------- */
+const lane=$('lane');
+const drawLane=()=>{
+  const W=lane.clientWidth,H=lane.clientHeight;if(!W)return;
+  const r=REQ.find(x=>x.id===selReq);
+  const narrow=W<520;
+  const lanes=narrow?['Problem','Req.','Design','Evidence']:['Problem','Requirement','Design','Evidence'];
+  const lx=i=>W*(0.12+i*0.255);
+  const nw=Math.min(150,W*0.22),nh=narrow?40:46;
+  let s='';
+  lanes.forEach((l,i)=>{s+='<text x="'+lx(i)+'" y="20" text-anchor="middle" style="font-weight:600">'+l+'</text>'});
+  const node=(x,y,label,sub,cls)=>{const col=cls==='gap'?'var(--fail)':cls==='sel'?'var(--blue)':'var(--ink)';return '<rect x="'+(x-nw/2)+'" y="'+(y-nh/2)+'" width="'+nw+'" height="'+nh+'" rx="6" fill="var(--card)" stroke="'+col+'" stroke-width="2"'+(cls==='gap'?' stroke-dasharray="5 4"':'')+'/><text x="'+x+'" y="'+(y-(sub?4:-4))+'" text-anchor="middle" style="font-weight:600">'+esc(label)+'</text>'+(sub?'<text x="'+x+'" y="'+(y+13)+'" text-anchor="middle" style="font-size:12px">'+esc(sub)+'</text>':'')};
+  const ln=(x1,y1,x2,y2,g)=>'<line x1="'+(x1+nw/2)+'" y1="'+y1+'" x2="'+(x2-nw/2)+'" y2="'+y2+'" stroke="'+(g?'var(--fail)':'var(--mute)')+'" stroke-width="2"'+(g?' stroke-dasharray="5 4"':'')+'/>';
+  const cy=H/2+10;
+  const ds=r.des.length?r.des:[null];
+  const dy=i=>ds.length===1?cy:cy+(i-(ds.length-1)/2)*(nh+24);
+  s+=ln(lx(0),cy,lx(1),cy,false);
+  ds.forEach((d,i)=>{
+    s+=ln(lx(1),cy,lx(2),dy(i),!d);
+    s+=ln(lx(2),dy(i),lx(3),cy,!r.ev||!d);
+    s+=d?node(lx(2),dy(i),d,narrow?'':DES[d].slice(0,20)+(DES[d].length>20?'…':''),''):node(lx(2),dy(i),'missing','', 'gap');
+  });
+  s+=node(lx(0),cy,narrow?'problem':'import.problem',narrow?'':'duplicate IDs','');
+  s+=node(lx(1),cy,r.id,r.type,'sel');
+  s+=r.ev?node(lx(3),cy,r.ev.id,r.ev.st,r.ev.st==='FAIL'?'gap':''):node(lx(3),cy,'missing','','gap');
+  lane.innerHTML=s;
+  $('laneNote').textContent='Showing '+r.id+'. '+(gaps(r).length?'Gaps: '+gaps(r).join(', ')+'.':'No gaps.')+' Choose another requirement in example 2.';
+};
+const laneRO=new ResizeObserver(drawLane);laneRO.observe(lane);
+
+/* ---------- Aspect grid ---------- */
+const ASP=['business-rule','processing-logic','data','configuration','integration','error-and-filter'];
+$('aspect').innerHTML='<thead><tr><th>Req.</th>'+ASP.map(a=>'<th class="c">'+a+'</th>').join('')+'</tr></thead><tbody>'+REQ.map(r=>'<tr><td><b>'+r.id+'</b></td>'+ASP.map(a=>'<td class="c">'+(r.aspect===a?'●':'')+'</td>').join('')+'</tr>').join('')+'<tr><td><b>Count</b></td>'+ASP.map(a=>{const n=REQ.filter(r=>r.aspect===a).length;return '<td class="c'+(n?'':' gap')+'">'+(n||'0: ask')+'</td>'}).join('')+'</tr></tbody>';
+
+/* ---------- Decision table ---------- */
+const CN=['File parses','Duplicate inside file','ID already stored'];
+const DT={
+ draft:[[['N','-','-'],'Reject: parse error'],[['Y','Y','-'],'Reject: duplicate in file (r1)'],[['Y','-','N'],'Store all records (r2)']],
+ fixed:[[['N','-','-'],'Reject: parse error'],[['Y','Y','-'],'Reject: duplicate in file (r1)'],[['Y','N','N'],'Store all records (r2)'],[['Y','N','Y'],'Reject: name stored ID (r3)']]
+};
+let dtMode='draft';
+const drawDT=()=>{
+  const rules=DT[dtMode];
+  $('dt').innerHTML='<thead><tr><th>Rule</th>'+CN.map(c=>'<th class="c">'+c+'</th>').join('')+'<th>Action</th></tr></thead><tbody>'+rules.map((r,i)=>'<tr><td>R'+(i+1)+'</td>'+r[0].map(v=>'<td class="c">'+(v==='-'?'any':v)+'</td>').join('')+'<td>'+esc(r[1])+'</td></tr>').join('')+'</tbody>';
+  const combos=[];
+  for(const a of ['Y','N'])for(const b of ['Y','N'])for(const c of ['Y','N']){if(a==='N'&&(b==='Y'||c==='Y'))continue;combos.push([a,b,c])}
+  $('dtCheck').innerHTML='<thead><tr>'+CN.map(c=>'<th class="c">'+c+'</th>').join('')+'<th>Rules matching</th><th>Check</th></tr></thead><tbody>'+combos.map(cb=>{
+    const hit=rules.map((r,i)=>r[0].every((v,j)=>v==='-'||v===cb[j])?i:-1).filter(i=>i>=0);
+    const acts=new Set(hit.map(i=>rules[i][1]));
+    const res=hit.length===0?['gap','Missing case: no rule applies']:hit.length>1&&acts.size>1?['gap','Contradiction: R'+hit.map(i=>i+1).join(' and R')+' disagree']:['','OK'];
+    return '<tr>'+cb.map((v,j)=>'<td class="c">'+(cb[0]==='N'&&j>0?'n/a':v)+'</td>').join('')+'<td>'+(hit.map(i=>'R'+(i+1)).join(', ')||'none')+'</td><td class="'+res[0]+'">'+res[1]+'</td></tr>'}).join('')+'</tbody>';
+  $('dtDraft').classList.toggle('on',dtMode==='draft');$('dtFixed').classList.toggle('on',dtMode==='fixed');
+};
+$('dtDraft').addEventListener('click',()=>{dtMode='draft';drawDT()});
+$('dtFixed').addEventListener('click',()=>{dtMode='fixed';drawDT()});
+drawDT();
+
+/* ---------- State machine ---------- */
+const ST={Received:[.08,.45],Validating:[.36,.45],Writing:[.64,.45],Committed:[.9,.18],RolledBack:[.9,.8],Rejected:[.36,.85]};
+const STN={Received:[.3,.08],Validating:[.3,.33],Writing:[.3,.58],Committed:[.2,.88],RolledBack:[.72,.88],Rejected:[.75,.33]};
+const TR=[['Received','parse ok','Validating'],['Received','parse fails','Rejected'],['Validating','duplicate found','Rejected'],['Validating','all IDs unique','Writing'],['Writing','write ok','Committed'],['Writing','write error','RolledBack']];
+const FINAL={Rejected:'Store unchanged (r1)',Committed:'Records stored (r2)',RolledBack:'Store unchanged'};
+let cur='Received',used=new Set(),visited=new Set(['Received']),hist=[];
+const sm=$('sm');
+const edgePt=(cx,cy,w,h,tx,ty)=>{const dx=tx-cx,dy=ty-cy;const k=Math.min(Math.abs(dx)>0?(w/2)/Math.abs(dx):1e9,Math.abs(dy)>0?(h/2)/Math.abs(dy):1e9);return [cx+dx*k,cy+dy*k]};
+const drawSM=()=>{
+  const W=sm.clientWidth,H=sm.clientHeight;if(!W)return;
+  const P=W<520?STN:ST;
+  const nw=Math.min(112,W*(W<520?0.34:0.15)),nh=40;
+  const pos=n=>[P[n][0]*W,P[n][1]*H];
+  let s='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mute)"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--blue)"/></marker></defs>';
+  TR.forEach((t,i)=>{const [x1,y1]=pos(t[0]),[x2,y2]=pos(t[2]);const a=edgePt(x1,y1,nw,nh,x2,y2),b=edgePt(x2,y2,nw+6,nh+6,x1,y1);const on=used.has(i);s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+(on?'var(--blue)':'var(--mute)')+'" stroke-width="'+(on?3:1.5)+'" marker-end="url(#'+(on?'ahb':'ah')+')"/>'});
+  Object.keys(P).forEach(n=>{const [x,y]=pos(n);const c=n===cur,f=FINAL[n];s+='<rect x="'+(x-nw/2)+'" y="'+(y-nh/2)+'" width="'+nw+'" height="'+nh+'" rx="'+(f?18:6)+'" fill="'+(c?'var(--blue)':'var(--card)')+'" stroke="'+(visited.has(n)?'var(--blue)':'var(--ink)')+'" stroke-width="2"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" style="font-weight:600;'+(c?'fill:#fff;stroke:var(--blue)':'')+'">'+n+'</text>'});
+  sm.innerHTML=s;
+};
+const drawSMB=()=>{
+  const out=TR.map((t,i)=>[t,i]).filter(x=>x[0][0]===cur);
+  $('smBtns').innerHTML=out.map(([t,i])=>'<button type="button" data-i="'+i+'">'+esc(t[1])+'</button>').join('')+'<button type="button" data-r="1">Restart</button>';
+  $('smLog').textContent='Now in '+cur+(FINAL[cur]?': '+FINAL[cur]+'.':'.')+' Path: '+(hist.join(' → ')||'start')+'. Transitions exercised: '+used.size+' of '+TR.length+'.';
+};
+$('smBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r){cur='Received';hist=[];visited.add(cur)}else{const t=TR[+b.dataset.i];used.add(+b.dataset.i);hist.push(t[1]);cur=t[2];visited.add(cur)}drawSM();drawSMB()});
+const smRO=new ResizeObserver(drawSM);smRO.observe(sm);drawSMB();
+
+/* ---------- Step-through trace ---------- */
+const IN=['A7','B2','C9','B2','D4'];
+let step=0;
+const trState=k=>{const seen=[];let stop=-1;for(let i=0;i<k;i++){if(seen.includes(IN[i])){stop=i;break}seen.push(IN[i])}return {seen,stop}};
+const drawTr=()=>{
+  const st=trState(step);const done=st.stop>=0||step>=IN.length;
+  $('trIn').innerHTML=IN.map((v,i)=>'<span class="chip'+(i===step&&!done?' top':'')+'"'+(i===st.stop?' style="border-color:var(--fail);color:var(--fail);font-weight:600"':'')+'>'+v+'</span>').join('');
+  $('trSet').innerHTML=st.seen.map(v=>'<span class="chip">'+v+'</span>').join('')||'<span class="small">empty</span>';
+  $('trQ').textContent=done?(st.stop>=0?'Stopped at step '+(st.stop+1)+': '+IN[st.stop]+' was already seen, so the import is rejected and nothing is written.':'All IDs unique: write all records in one transaction.'):'Step '+(step+1)+': is '+IN[step]+' already in the seen set? Predict, then click.';
+  $('trYes').disabled=$('trNo').disabled=done;
+  let rows='';for(let i=0;i<Math.min(step,IN.length);i++){const s2=trState(i+1);const dup=s2.stop===i;rows+='<tr><td class="c">'+(i+1)+'</td><td class="c">'+IN[i]+'</td><td>'+(dup?'already seen':'new')+'</td><td>{'+s2.seen.join(', ')+'}</td><td class="'+(dup?'FAIL':'')+'">'+(dup?'reject import':'continue')+'</td></tr>';if(dup)break}
+  $('trT').innerHTML='<thead><tr><th class="c">Step</th><th class="c">ID</th><th>Check</th><th>Seen set after</th><th>Outcome</th></tr></thead><tbody>'+(rows||'<tr><td colspan="5" class="small">No steps yet.</td></tr>')+'</tbody>';
+};
+const guess=g=>{const st=trState(step);const truth=st.seen.includes(IN[step]);$('trFb').textContent=(g===truth?'Correct. ':'Not quite. ')+IN[step]+(truth?' was seen at an earlier step.':' has not appeared before.');step++;drawTr()};
+$('trYes').addEventListener('click',()=>guess(true));$('trNo').addEventListener('click',()=>guess(false));
+$('trBack').addEventListener('click',()=>{if(step>0)step--;$('trFb').textContent='';drawTr()});
+$('trReset').addEventListener('click',()=>{step=0;$('trFb').textContent='';drawTr()});
+drawTr();
+
+/* ---------- Alternatives ---------- */
+const CR=['Speed at 1M rows','Memory use','Implementation effort','Clear error message (r3)'];
+const CC=['#1240e0','#4f86f7','#9bb7ff','#0b7a43'];
+const ALT=[
+ {n:'A. Seen-set check, then one transaction',veto:true,s:[8,4,8,8]},
+ {n:'B. Sort by ID, scan neighbours',veto:true,s:[6,7,6,7]},
+ {n:'C. Database unique constraint in transaction',veto:true,s:[7,9,9,4]},
+ {n:'D. Write first, remove duplicates after',veto:false,s:[9,8,7,3]}
+];
+let Wt=[30,20,25,25];
+$('veto').innerHTML='<table><thead><tr><th>Option</th><th>Veto: store unchanged on rejection (r1)</th></tr></thead><tbody>'+ALT.map(a=>'<tr><td>'+esc(a.n)+'</td><td class="'+(a.veto?'PASS':'FAIL')+'">'+(a.veto?'Pass':'Fail: excluded from scoring')+'</td></tr>').join('')+'</tbody></table>';
+$('sliders').innerHTML=CR.map((c,i)=>'<div class="sl"><label for="w'+i+'">'+esc(c)+'</label><input type="range" id="w'+i+'" min="0" max="60" value="'+Wt[i]+'"><span id="wv'+i+'" class="v"></span></div>').join('');
+$('cLegend').innerHTML=CR.map((c,i)=>'<span><i style="display:inline-block;width:12px;height:12px;border-radius:2px;background:'+CC[i]+';vertical-align:-1px"></i> '+esc(c)+'</span>').join('');
+let seed=1;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const drawAlt=()=>{
+  const tw=Wt.reduce((a,b)=>a+b,0)||1;
+  Wt.forEach((w,i)=>{$('wv'+i).textContent=Math.round(w/tw*100)+'%'});
+  const ok=ALT.filter(a=>a.veto);
+  const sc=a=>a.s.reduce((t,v,i)=>t+v*Wt[i]/tw,0);
+  const rows=ok.map(a=>({a,t:sc(a)})).sort((x,y)=>y.t-x.t);
+  $('contrib').innerHTML=rows.map(({a,t})=>'<div class="rk"><span>'+esc(a.n)+'</span><div class="bar">'+a.s.map((v,i)=>'<i style="width:'+(v*Wt[i]/tw*10)+'%;background:'+CC[i]+'" title="'+esc(CR[i])+'"></i>').join('')+'</div><span class="v">'+t.toFixed(1)+' / 10</span></div>').join('');
+  seed=7;const win=ok.map(()=>0),N=2000;
+  for(let k=0;k<N;k++){const w=Wt.map(x=>Math.max(0,x*(0.5+rnd())));const s2=w.reduce((a,b)=>a+b,0)||1;let best=-1,bi=0;ok.forEach((a,j)=>{const v=a.s.reduce((t,x,i)=>t+x*w[i]/s2,0);if(v>best){best=v;bi=j}});win[bi]++}
+  $('robust').innerHTML=ok.map((a,j)=>({a,p:win[j]/N})).sort((x,y)=>y.p-x.p).map(({a,p})=>'<div class="rk"><span>'+esc(a.n)+'</span><div class="bar"><i style="width:'+(p*100)+'%;background:var(--blue)"></i></div><span class="v">'+Math.round(p*100)+'%</span></div>').join('');
+};
+CR.forEach((c,i)=>$('w'+i).addEventListener('input',e=>{Wt[i]=+e.target.value;drawAlt()}));
+drawAlt();
+
+/* ---------- Architecture zoom ---------- */
+const ARCH=[
+ {n:'Context',note:'The system as one box with the people and systems around it. Answers: what is inside our scope?',b:[['Operator','starts an import','ext'],['Upstream file source','supplies record files','ext'],['Record import system','r1 to r5','sys'],['Existing storage engine','external; r5','ext']]},
+ {n:'Containers',note:'Deployable parts inside the system. Answers: where does each requirement live?',b:[['Import CLI','command and messages; r3',''],['Validation module','parse and duplicate check; r1, r2, r4','sys'],['Storage adapter','one transaction; r1, r5',''],['Existing storage engine','external','ext']]},
+ {n:'Components',note:'Inside the validation module. Each component links to a design ID from example 2.',b:[['Streamed parser','D3; r4',''],['Seen-set checker','D1; r1, r2, r3','sys'],['Transaction wrapper','D2; r1','']]}
+];
+let lvl=0;
+const drawArch=()=>{
+  $('archBtns').innerHTML=ARCH.map((a,i)=>'<button type="button" data-l="'+i+'" class="'+(i===lvl?'on':'')+'">'+(i+1)+'. '+a.n+'</button>').join('');
+  $('arch').innerHTML=ARCH[lvl].b.map((b,i)=>(i?'<span class="arw" aria-hidden="true">→</span>':'')+'<div class="box '+b[2]+'"><b>'+esc(b[0])+'</b><small>'+esc(b[1])+'</small></div>').join('');
+  $('archNote').textContent=ARCH[lvl].note+' Sample architecture.';
+};
+$('archBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lvl=+b.dataset.l;drawArch()});
+drawArch();
+
+/* ---------- Claims ---------- */
+const anyFail=REQ.some(r=>status(r)==='FAIL'),anyUnk=REQ.some(r=>status(r)==='UNKNOWN');
+$('claims').innerHTML='<li><b>Claim: records.import is ready for acceptance.</b> <span class="'+(anyFail?'FAIL':anyUnk?'UNKNOWN':'PASS')+'">'+(anyFail?'Not supported':anyUnk?'Partly supported':'Supported')+'</span><ul>'+REQ.map(r=>'<li><b>'+r.id+'</b> '+esc(r.text)+' <span class="'+status(r)+'">'+status(r)+'</span><ul><li>Evidence: '+(r.ev?esc(r.ev.id+' ('+r.ev.m+'): '+r.ev.note):'<span class="UNKNOWN">none recorded</span>')+'</li>'+(r.id==='r1'?'<li>Open defeater: two concurrent imports are not tested <span class="UNKNOWN">open</span></li>':'')+'</ul></li>').join('')+'</ul></li>';
+
+/* ---------- Recommendations ---------- */
+const REC=[
+ ['Objectives and problem statements','Decision-first problem card with the six problem fields (ex. 1)','Impact map or goal tree; full i*/KAOS only for multi-actor trade-offs','Goal models aided comprehension but took longer [48]'],
+ ['Scope and constraints','Scope board (in, out, assumptions) and a context diagram','Constraint table with source per row','Low-notation visuals suit untrained readers [49]'],
+ ['Functional and non-functional requirements','Requirement status table generated from front matter (ex. 2)','Coverage grid by aspect (ex. 4); threshold charts for quality targets','Templates such as EARS did not improve readability on their own [50]'],
+ ['Features and use cases','Story map grid linked to use-case IDs','Storyboards or comics for stakeholder validation','Example mapping rated 82–88% positive in industry cases [51]'],
+ ['System architecture','Multi-level C4-style views from one text model (ex. 9)','Separate views for security and other cross-cutting concerns','C4 case study [44]; design-level models help slightly [6]'],
+ ['Component and interface designs','Interface contract tables and sequence diagrams that include error paths','Dependency structure matrix for many components','LLM sequence diagrams weakest on error paths [23]'],
+ ['Algorithms and decision logic','Decision tables with hit policy (ex. 5) and step-through traces (ex. 7)','Animation for one or two core algorithms; formal model for concurrency','Strongest evidence in this review [10][11][12]'],
+ ['Data flows and state transitions','Executable state machine with click-through (ex. 6)','Flat data-flow diagram in Mermaid or D2','State machines reduced test-design errors [14]; flat beat split views [8]'],
+ ['Design alternatives and trade-offs','Veto gate, contribution bars and rank robustness (ex. 8)','Short decision records with a timeline','Tools under-evaluated [39]; short ADRs scored better [52]'],
+ ['Acceptance criteria and verification evidence','PASS / FAIL / UNKNOWN per requirement with evidence links (ex. 2) and claim-evidence map (ex. 10)','Property-based test views; BDD living documentation','No GSN comprehension study [45]; Tyche user study [53]']
+];
+$('recT').innerHTML='<thead><tr><th>Document type</th><th>Primary</th><th>Secondary</th><th>Basis</th></tr></thead><tbody>'+REC.map(r=>'<tr><td data-l="Type"><b>'+esc(r[0])+'</b></td><td data-l="Primary">'+esc(r[1])+'</td><td data-l="Secondary">'+esc(r[2])+'</td><td data-l="Basis" class="small">'+esc(r[3])+'</td></tr>').join('')+'</tbody>';
+
+/* ---------- Tools ---------- */
+const TOOLS=[
+ ['Requirements and traceability','StrictDoc, Sphinx-Needs (needflow, needtable), OpenFastTrace, Doorstop, SARA','Text in Git; SARA reads Markdown with YAML front matter and reports orphans and cycles','https://strictdoc.readthedocs.io/en/latest/traceability_matrix.html'],
+ ['Architecture','LikeC4, Structurizr DSL, IcePanel, Ilograph, arc42, Backstage catalog graph','LikeC4 and Structurizr are text and diffable; IcePanel is hosted','https://github.com/likec4/likec4'],
+ ['Diagrams as code','Mermaid, D2, PlantUML, Kroki','Mermaid renders natively on GitHub; d2 validate can run in CI','https://mermaid.js.org/syntax/stateDiagram.html'],
+ ['State machines','XState, Stately Sketch (2026, MIT)','Paste XState, JSON, YAML or Mermaid; click to simulate','https://prod.stately.ai/blog/2026-03-26-introducing-stately-sketch'],
+ ['Decision logic','DMN (Camunda, Drools/KIE)','XML is noisy to diff; a Markdown table is friendlier','https://docs.camunda.io/docs/components/modeler/dmn/decision-table-hit-policy/'],
+ ['Algorithm stepping','Python Tutor, VisuAlgo, Manim','Python Tutor traces can be stored as JSON','https://pg.ucsd.edu/publications/Online-Python-Tutor-web-based-program-visualization_SIGCSE-2013.pdf'],
+ ['Formal models','TLA+ with Spectacle, Alloy 6, P, NASA FRET','FRET shows minimal conflicting requirement sets with counterexamples','https://will62794.github.io/formal-methods/specification/2024/12/12/interactive-formal-specs.html'],
+ ['Testing evidence','Tyche, Allure, Serenity BDD, Reqnroll','Generate status tables from CI output','https://par.nsf.gov/biblio/10585033'],
+ ['Decision analysis','LineUp, ValueCharts, WeightLifter, R smaa','Rank robustness can be scripted to a static chart','https://jku-vds-lab.at/publications/2016_infovis_weightlifter/'],
+ ['Reactive documents','marimo, Observable Framework','marimo notebooks are plain .py files with small diffs','https://marimo.io/blog/python-not-json'],
+ ['AI-era generators','DeepWiki, Swimm, Eraser DiagramGPT, Mermaid Chart AI, Napkin, tldraw make-real','Useful drafts; no independent accuracy evaluations found','https://docs.eraser.io/docs/ai-diagrams']
+];
+$('toolT').innerHTML='<thead><tr><th>Area</th><th>Tools</th><th>Git and AI notes</th><th>Example source</th></tr></thead><tbody>'+TOOLS.map(t=>'<tr><td data-l="Area"><b>'+esc(t[0])+'</b></td><td data-l="Tools">'+esc(t[1])+'</td><td data-l="Notes">'+esc(t[2])+'</td><td data-l="Source"><a href="'+esc(t[3])+'" style="overflow-wrap:anywhere">link</a></td></tr>').join('')+'</tbody>';
+
+/* ---------- References ---------- */
+const REF=[
+ ['Larkin & Simon 1987, Why a diagram is (sometimes) worth ten thousand words','https://mechanism.ucsd.edu/bill/teaching/F12/cs200/Readings/larkin.whyadiagramissometimesworth.1987.pdf','read'],
+ ['Mayer, research-based principles for multimedia instruction (effect sizes)','https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf','read'],
+ ['Kalyuga 2007, expertise reversal effect','https://www.uky.edu/~gmswan3/EDC608/Kalyuga2007_Article_ExpertiseReversalEffectAndItsI.pdf','read'],
+ ['Ritchi, Jans, Mendling & Reijers 2020, process representation and task types (N=167)','https://documentserver.uhasselt.be/bitstream/1942/28115/1/JIS-2018-Ritchi%20Jans%20Mendling%20Reijers-the%20influence%20of%20business%20process%20representation%20on%20performance%20of%20different%20task%20types.pdf','read'],
+ ['Scanniello et al. 2014, UML analysis models and code comprehension (TOSEM)','https://iris.unibas.it/bitstream/11563/58441/4/printedPaper.pdf','read'],
+ ['Scanniello, Gravino, Risi et al. 2018, meta-analysis of 12 UML experiments (EMSE)','https://link.springer.com/article/10.1007/s10664-017-9591-4','read'],
+ ['Cockburn, Karlson & Bederson 2008, overview+detail, zooming and focus+context','https://www.microsoft.com/en-us/research/wp-content/uploads/2008/01/cockburn-ComputingSurveys09.pdf','read'],
+ ['Turetken et al. 2020, flat vs modular BPMN (practitioners and students)','https://link.springer.com/doi/10.1007/s12599-019-00577-4','read'],
+ ['El-Attar, experiments on Physics of Notations redesigns','https://zuscholars.zu.ac.ae/works/5251','read'],
+ ['Hundhausen, Douglas & Stasko 2002, meta-study of algorithm visualisation','https://www.academia.edu/15636659/A_Meta_Study_of_Algorithm_Visualization_Effectiveness','read'],
+ ['Barbieri et al. 2023, worked examples meta-analysis','https://link.springer.com/content/pdf/10.1007/s10648-023-09745-1.pdf','read'],
+ ['Huysmans et al. 2011, comprehensibility of decision tables, trees and rules','https://eprints.soton.ac.uk/169001','read'],
+ ['Santos-Gomez & Darnell 1992, decision tables for expert-system rules','https://research.ibm.com/publications/empirical-evaluation-of-decision-tables-for-constructing-and-comprehending-expert-system-rules','read'],
+ ['Felderer & Herrmann 2019, state machines vs activity diagrams in test design','https://link.springer.com/article/10.1007/s11219-018-9407-9','read'],
+ ['Useful but Unwieldy, developers on coding-agent explanations (2026 preprint)','https://arxiv.org/pdf/2611.30894','read'],
+ ['McKenna et al. 2017, Visual Narrative Flow (N=240)','https://users.cs.utah.edu/~miriah/publications/narrative-flow.pdf','read'],
+ ['Schneiders 2020, scrollytelling and recall (n=381)','https://doaj.org/article/8e5c8a19608e46a8add9f249474ea994','read'],
+ ['Méndez & Such 2026, scrollytelling privacy policies (n=454)','https://arxiv.org/abs/2603.04367','read'],
+ ['Graphionale 2026, argument graphs for LLM rationales (N=204)','https://arxiv.org/pdf/2608.27932','read'],
+ ['The 60,000 fallacy','https://policyviz.com/2015/09/17/the-60000-fallacy/','read'],
+ ['Pashler et al. 2008, learning styles','https://pubmed.ncbi.nlm.nih.gov/26162104/','read'],
+ ['Nguyen et al. 2026, LLM class diagrams from requirements','https://arxiv.org/html/2603.09100v1','read'],
+ ['MermaidSeqBench 2025','https://arxiv.org/pdf/2511.14967','read'],
+ ['Multi-agent LLM C4 generation 2025','https://arxiv.org/html/2510.22787v1','read'],
+ ['Shefa et al. 2026, Two Truths and A Lie? LLM requirement quality checks','https://arxiv.org/pdf/2609.03230','read'],
+ ['Volkenandt & Rumpe 2026, NLI contradiction detection in requirements','https://www.se-rwth.de/publications/Natural-Language-Inference-for-Consistency-Checking-in-Requirements-Engineering-Evaluating-LLMs-on-Semisynthetic-Automotive-Data.pdf','read'],
+ ['Chen, Hosking & Grundy 2012, traceability visualisation usability','https://nzjohng.github.io/publications/papers/vlhcc2012_1.pdf','read'],
+ ['OpenFastTrace at Elektrobit','https://github.com/itsallcode/openfasttrace/wiki/OFT-helps-debugging-tracing-chains-at-Elektrobit','read'],
+ ['Obsidian forum: what is the point of the graph view?','https://forum.obsidian.md/t/whats-the-point-of-the-graph-view-how-are-you-using-it/71316','read'],
+ ['Sphinx-Needs needflow','https://sphinx-needs.readthedocs.io/en/latest/directives/needflow.html','read'],
+ ['N2 chart','https://en.wikipedia.org/wiki/N2_chart','listing only'],
+ ['Camunda DMN hit policies','https://docs.camunda.io/docs/components/modeler/dmn/decision-table-hit-policy/','read'],
+ ['Stately Sketch 2026','https://prod.stately.ai/blog/2026-03-26-introducing-stately-sketch','read'],
+ ['Review of worked examples in programming (ACM TOCE 2023)','https://doi.org/10.1145/3560266','read'],
+ ['TheoremExplainAgent 2025','https://arxiv.org/html/2502.19400v2','read'],
+ ['Carenini & Loyd 2004, ValueCharts','https://www.cs.ubc.ca/~carenini/PAPERS/avi04published.pdf','read'],
+ ['Gratzl et al. 2013, LineUp','https://vdl.sci.utah.edu/publications/2013_infovis_lineup/','listing only'],
+ ['Pajer et al. 2017, WeightLifter','https://jku-vds-lab.at/publications/2016_infovis_weightlifter/','read'],
+ ['Oral et al. 2023, From Information to Choice (decision-support visualisation review)','https://arxiv.org/pdf/2307.08326','read'],
+ ['Frey et al. 2009, Pugh Controlled Convergence','https://link.springer.com/content/pdf/10.1007/s00163-008-0056-z.pdf','read'],
+ ['Diehl, Beck & Burch 2010, radial vs Cartesian layouts','https://www.st.uni-trier.de/diehl/pubs/infovis10.pdf','read'],
+ ['LikeC4','https://github.com/likec4/likec4','read'],
+ ['Structurizr DSL','https://docs.structurizr.com/dsl','read'],
+ ['C4 model multiple case study (edge-cloud)','https://ceur-ws.org/Vol-4034/paper95short.pdf','read'],
+ ['Diemert, Shortt & Weber 2024, assurance case practitioners','https://arxiv.org/pdf/2411.03657','read'],
+ ['van Gelder 2015, argument mapping and critical thinking','https://www.reasoninglab.com/wp-content/uploads/2013/10/TvG-Using-argument-mapping-to-improve-critical-thinking-skills-2015.pdf','read'],
+ ['Reqnroll: SpecFlow end of life','https://reqnroll.net/news/2025/01/specflow-end-of-life-has-been-announced/','read'],
+ ['Hadar et al. 2010, goal models vs use cases','https://cris.bgu.ac.il/en/publications/comparing-the-comprehensibility-of-requirements-models-expressed--2/','read'],
+ ['Ottensooser et al. 2012, text use cases vs BPMN','https://research.wu.ac.at/de/publications/making-sense-of-business-process-descriptions-an-experimental-com-3/','read'],
+ ['Requirement templates (EARS) and readability, Requirements Engineering 2024','https://link.springer.com/article/10.1007/s00766-024-00427-0','read'],
+ ['Example Mapping industrial case studies','https://webspace.science.uu.nl/~dalpi001/papers/bere-dalp-2021-re.pdf','read'],
+ ['Nygard vs MADR ADR template experiment','https://arxiv.org/pdf/2604.27333','read'],
+ ['Tyche, property-based test visualisation (UIST 2024)','https://par.nsf.gov/biblio/10585033','read'],
+ ['Li & Maalej 2012, which traceability visualisation suits which context','https://bibtex.github.io/REFSQ-2012-LiM.html','listing only'],
+ ['NASA FRET realizability checking','https://ntrs.nasa.gov/api/citations/20220007510/downloads/TechnicalReport__FRET_Realizability_Checking.pdf','read'],
+ ['Hohman et al. 2020, Communicating with Interactive Articles','https://distill.pub/2020/communicating-with-interactive-articles/','read'],
+ ['Scaife & Rogers 1996, external cognition','https://www.dourish.com/classes/ics234bs03/15-ScaifeRogers-ExternalCog.pdf','read'],
+ ['marimo: Python, not JSON','https://marimo.io/blog/python-not-json','read']
+];
+$('refs').innerHTML=REF.map(r=>'<li><a href="'+esc(r[1])+'">'+esc(r[0])+'</a> <span class="small">('+r[2]+')</span></li>').join('');
+}
+</script>
+</body>
+</html>
