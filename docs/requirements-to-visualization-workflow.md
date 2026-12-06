@@ -19,9 +19,9 @@ flowchart TD
   D -- "Required meaning cannot be established" --> J["Report Blocked; stop affected work"]
   E --> F["06 · Compose human-readable document"]
   F --> G{"07 · Gate B: required criteria supported?"}
-  G -- "Targeted correction feasible" --> F
+  G -- "Incomplete: authorized targeted correction feasible" --> F
   G -- "Complete" --> H["Report Complete; stop"]
-  G -- "Incomplete or Blocked; no further authorized fix" --> I["Report actual state; stop"]
+  G -- "Blocked: required criterion cannot be established" --> I["Report Blocked; preserve work"]
 ```
 
 ## Seven steps and required outputs
@@ -73,7 +73,7 @@ The process view must show both stop conditions. The relationship view can show 
 - Visuals expose structure or meaning that would be harder to perceive in dense text; a styled paragraph alone is not sufficient proof of visualization value.
 - Reading and navigation are usable at the intended viewing size. Interactions, if required, work and have an accessible way to reach important content.
 - **Do not claim measured comprehension improvement without a user evaluation.** For a prototype task, verified fidelity, rendering and required interactions may suffice; a human comprehension study is required only if the agreed task makes that claim or test necessary.
-- Apply F06 to the requested scope: **Complete** when all applicable required criteria have supporting evidence; **Incomplete** when authorized, feasible targeted correction or required evidence remains; **Blocked** when a required condition cannot be established within authority or limits. Reporting uncertainty alone cannot turn missing required evidence into a pass.
+- Apply F06 to the requested scope: **Complete** when all applicable required criteria have supporting evidence; **Incomplete** when required work or evidence remains and authorized feasible correction can continue; **Blocked** when a required condition cannot be established within authority or limits. Reporting uncertainty alone cannot turn missing required evidence into a pass.
 
 **Bounded correction loop:** On a failed gate, name the specific unmet criterion, correct only the affected extraction, view or presentation, and recheck the affected guarantees. Reuse verified work. Continue while targeted correction is authorized, feasible and within the task's limits. Otherwise report the truthful F06 state and stop. Do not restart approved Discovery or Define, or multiply diagrams and reviews without decision-changing value.
 
