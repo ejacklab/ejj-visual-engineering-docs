@@ -1,6 +1,6 @@
-# Requirements-to-Visualization Workflow (v0.1)
+# Requirements-to-Visualization Workflow (v0.2)
 
-**Status:** Proposed first draft — not approved as a standard  
+**Status:** Revised proposal — not approved as a standard  
 **Project:** EJJ Visual Engineering Documentation  
 **Stage:** Develop  
 **Purpose:** Convert authoritative EJJ Markdown into meaningful, human-readable engineering graphics **without reducing or changing its meaning**.
@@ -11,15 +11,17 @@ This workflow follows the confirmed [Define findings](define-findings.md). The s
 
 ```mermaid
 flowchart TD
-  A["01 · Read authoritative requirements"] --> B["02 · Extract engineering meaning"]
-  B --> C["03 · Reconstruct semantic views"]
-  C --> D{"04 · Gate A: meaning verified?"}
-  D -- "No: correct specific unsupported items" --> B
-  D -- "Yes" --> E["05 · Select visual methods"]
+  A["01 · Read authoritative requirements"] --> B["02 · Apply CND-01–05; extract applicable E01–E06"]
+  B --> C["03 · Build only applicable semantic views"]
+  C --> D{"04 · Gate A: supported meaning?"}
+  D -- "Correctable material defect" --> B
+  D -- "Supported scope; isolate unknowns" --> E["05 · Select visual methods"]
+  D -- "Required meaning cannot be established" --> J["Report Blocked; stop affected work"]
   E --> F["06 · Compose human-readable document"]
-  F --> G{"07 · Gate B: fidelity and usability checked?"}
-  G -- "No: correct specific defect" --> F
-  G -- "Yes, or unresolved limits reported" --> H["Report outcome and stop"]
+  F --> G{"07 · Gate B: required criteria supported?"}
+  G -- "Targeted correction feasible" --> F
+  G -- "Complete" --> H["Report Complete; stop"]
+  G -- "Incomplete or Blocked; no further authorized fix" --> I["Report actual state; stop"]
 ```
 
 ## Seven steps and required outputs
@@ -27,23 +29,25 @@ flowchart TD
 | Step | Work | Required output |
 | --- | --- | --- |
 | **01. Read the authoritative requirements** | Identify the exact source revision, source status, scope and the human question the presentation should help answer. | Source reference, revision, status and reading objective. |
-| **02. Extract engineering meaning** | Identify entities, obligations, conditions, exceptions, constraints, decisions, states, relationships and evidence. Keep IDs and provenance. Do not silently infer unknown facts. | Structured semantic inventory with source references and unresolved items. |
-| **03. Reconstruct semantic views** | Express meaning through **data flow, process flow, use cases, and graph-based relationships**. Use all four for complex material when applicable; do not invent meaningless views for a simple document. | Complementary semantic diagrams, each linked to supported source elements. |
-| **04. Verify semantic understanding — Gate A** | Compare each significant node, edge, action and condition against the source. Check for omissions, invented relationships, changed approval states and false implications. | Checked semantic model; defects corrected or uncertainty explicitly marked. |
+| **02. Extract engineering meaning** | Apply [CND-01–05](semantic-extraction-conditions-and-elements.md) to decide which of **E01–E06** require extraction, reuse, or no additional work. Always preserve source identity, approval status and material provenance. Do not invent unknown facts. | Minimum sufficient semantic inventory with source references and material unknowns. |
+| **03. Reconstruct semantic views** | Evaluate **data flow, process flow, use cases and graph-based relationships** individually. Construct a view **only when it clarifies a material relationship, behavior or decision**; zero, one, or several views may be sufficient. | Applicable source-linked semantic views; no mandatory diagram count. |
+| **04. Verify semantic understanding — Gate A** | Check material nodes, edges, actions and conditions against the source. Correct supported defects; isolate **Unknown / Open** claims and prevent affected unsupported visuals. Continue independently verified portions when they remain useful and within scope. | Verified semantic meaning for the scope proceeding, with unresolved material claims clearly excluded or marked. |
 | **05. Select suitable visual methods** | Use the reader's question and the information structure to choose from the [27 researched presentation methods](methods.md). Explain what each selected graphic makes easier to understand. | Small set of justified presentation methods. |
 | **06. Compose the human-readable document** | Combine meaningful graphics, complete source-grounded text, readable hierarchy and interaction where it adds value. Make facts, proposals, assumptions, simulations and observed evidence distinguishable. | Human-readable document; full authoritative information remains accessible. |
-| **07. Verify the presentation — Gate B** | Compare the derived views with the original Markdown and inspect readability, navigation, representation quality and status fidelity. Ask whether the graphic communicates actual meaning rather than simply decorating text. | Verification findings, unresolved limits and final report. |
+| **07. Verify the presentation — Gate B** | Check fidelity, visible meaning, navigation and any required interactions against the agreed task criteria. Distinguish verified rendering from **untested human comprehension**. Apply [F06 completion states](https://github.com/661818yijack/ej-engineering-foundations/blob/main/06-sufficient-quality.md). | Evidence and a truthful **Complete / Incomplete / Blocked** result. |
 
-## The four semantic views
+## Conditional selection of the four semantic views
 
-| View | Questions it must help answer |
-| --- | --- |
-| **Data-flow diagram** | Which information enters, moves through, changes, persists or leaves the system? |
-| **Process-flow diagram** | Which actions and conditions determine progress, failure or stopping? |
-| **Use-case diagram** | Who interacts with the system, for which purpose, and with what responsibility? |
-| **Graph-based relationship diagram** | Which requirements, policies, resources, approvals, evidence and constraints depend on one another? |
+**Decision rule:** For each candidate view, ask: *If we omit it, will the reader miss a material relationship, condition, boundary or decision that the existing text or other views do not sufficiently communicate?* Generate only the views for which the answer is **yes**. Reuse an existing adequate view instead of redrawing it.
 
-The diagrams are **intermediate representations of engineering meaning**. They are not a mandate to put four decorative diagrams in every final human-facing document.
+| Candidate view | Generate when the reader must understand… | Otherwise |
+| --- | --- | --- |
+| **Data-flow diagram** | The movement, transformation, storage or release of information, or the distinction between inputs and outputs. | Omit when no relevant data movement needs a separate view. |
+| **Process-flow diagram** | Ordering, branches, conditions, failures, or stopping actions. | Omit when the rule is already understandable without a procedural diagram. |
+| **Use-case diagram** | Multiple actor goals, permissions, responsibilities or system boundaries that affect interpretation. | Omit when actors and goals are already unambiguous or irrelevant. |
+| **Graph-based relationship diagram** | Cross-requirement dependencies, constraints, approvals or evidence links whose connections change the interpretation or decision. | Omit when a local reference or simpler structure suffices. |
+
+**Zero diagrams is valid** if none adds necessary understanding. Multiple diagrams are valid when each answers a distinct consequential question. These views are intermediate representations, **not mandatory sections of the final human-readable document**. Skipping a view never removes its underlying source information.
 
 ### Example from CROW
 
@@ -57,19 +61,21 @@ The process view must show both stop conditions. The relationship view can show 
 
 **Gate A — meaning preservation before visual design**
 
-- Material entities, obligations, relationships and exceptions are traceable to the identified source and revision.
+- Every **material claim in a view being carried forward** is traceable to the identified source and revision.
 - Proposed or unapproved content is not presented as an approved requirement.
-- Missing or contradictory information is marked as unresolved instead of silently resolved.
-- Correct only the specific failed part; do not restart approved Discovery or Define work.
+- If a fact is missing, ambiguous or contradictory, mark it **Unknown / Open** and block only the affected inference or view. An Unknown label does **not** validate an unsupported visual claim.
+- Independently verified portions can proceed if they remain useful, without silently claiming the blocked portion was understood.
+- Correct only a specific confirmed defect. If required meaning cannot be established, report **Blocked** for the affected result rather than reopening Discovery or Define.
 
 **Gate B — actual human-facing value**
 
 - Conditions, constraints, exceptions, IDs and evidence status remain accessible and faithfully represented.
 - Visuals expose structure or meaning that would be harder to perceive in dense text; a styled paragraph alone is not sufficient proof of visualization value.
-- Reading and navigation are usable at the intended viewing size. Interactions, if present, work and have an accessible way to reach important content.
-- Findings distinguish **verified outcomes**, **known limits** and **untested comprehension gains**. A prototype is not evidence that user comprehension improved.
+- Reading and navigation are usable at the intended viewing size. Interactions, if required, work and have an accessible way to reach important content.
+- **Do not claim measured comprehension improvement without a user evaluation.** For a prototype task, verified fidelity, rendering and required interactions may suffice; a human comprehension study is required only if the agreed task makes that claim or test necessary.
+- Apply F06 to the requested scope: **Complete** when all applicable required criteria have supporting evidence; **Incomplete** when authorized, feasible targeted correction or required evidence remains; **Blocked** when a required condition cannot be established within authority or limits. Reporting uncertainty alone cannot turn missing required evidence into a pass.
 
-**Stop** after the agreed outputs and applicable gates are checked and a result is reported. If a material defect blocks a credible result, identify it precisely. Do not continue researching or multiplying options merely because more possibilities exist.
+**Bounded correction loop:** On a failed gate, name the specific unmet criterion, correct only the affected extraction, view or presentation, and recheck the affected guarantees. Reuse verified work. Continue while targeted correction is authorized, feasible and within the task's limits. Otherwise report the truthful F06 state and stop. Do not restart approved Discovery or Define, or multiply diagrams and reviews without decision-changing value.
 
 ## Research basis and boundaries
 
