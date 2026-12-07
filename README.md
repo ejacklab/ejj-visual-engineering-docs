@@ -1,5 +1,11 @@
 # Visual engineering documentation
 
+## Current application planning scope (accepted baseline)
+
+Our first application planning exercise is a **GitHub-driven, human-readable requirements and engineering-document visualization website**. See [Project scope v0.1](docs/project-scope-v0.1.md) for the accepted boundaries, two user groups, source-of-truth protection, automatic updates, and decisions still open. Apply [Engineering Foundations](https://github.com/661818yijack/ej-engineering-foundations/blob/main/00-engineering-foundations.md) when planning this scope; the Foundations remain general-purpose principles, not project-specific requirements.
+
+This records scope only. It does not approve implementation, GitHub Pages publication of private data, an MCP plugin, or a final implementation repository.
+
 **Research checkpoint · 5 December 2026 · Draft for human review**
 
 A human reviewer may need to understand a requirement, choose a design, or decide whether observed behavior meets a criterion. Start with the question the reader must answer. Combine presentation methods in one document when a second view helps answer it.
