@@ -2,7 +2,7 @@
 
 ## Current application planning scope (accepted baseline)
 
-Our first application planning exercise is a **GitHub-driven, human-readable requirements and engineering-document visualization website**. See [Project scope v0.1](docs/project-scope-v0.1.md) for the accepted boundaries, two user groups, source-of-truth protection, automatic updates, and decisions still open. Apply [Engineering Foundations](https://github.com/661818yijack/ej-engineering-foundations/blob/main/00-engineering-foundations.md) when planning this scope; the Foundations remain general-purpose principles, not project-specific requirements.
+Our first application planning exercise is a **GitHub-driven, human-readable requirements and engineering-document visualization website**. See [Project scope v0.1](docs/project-scope-v0.1.md) for the accepted boundaries, two user groups, source-of-truth protection, automatic updates, and decisions still open. The [three-part core architecture](docs/architecture/core-architecture-three-layer-v0.1.md) records the accepted deterministic, bounded LLM and canonical IR responsibilities, with a separate review of unresolved contract decisions. Apply [Engineering Foundations](https://github.com/661818yijack/ej-engineering-foundations/blob/main/00-engineering-foundations.md) when planning this scope; the Foundations remain general-purpose principles, not project-specific requirements.
 
 This records scope only. It does not approve implementation, GitHub Pages publication of private data, an MCP plugin, or a final implementation repository.
 
